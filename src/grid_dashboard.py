@@ -69,7 +69,9 @@ def demand_chart(frame: pd.DataFrame, level: int, clock: str) -> alt.LayerChart:
     visible = frame.reset_index(names=TIME)
     if visible[TIME].dt.tz is not None:
         visible[TIME] = visible[TIME].dt.tz_convert(clock).dt.tz_localize(None)
-    axis = alt.X(f"{TIME}:T", title=f"Hour ending · {clock}", axis=alt.Axis(format="%d %b %H:%M", tickCount=7))
+    axis = alt.X(f"{TIME}:T", title=f"Hour ending · {clock}", axis=alt.Axis(
+        format="%d %b %H:%M", tickCount=6, labelOverlap="greedy", labelFlush=True
+    ))
     base = alt.Chart(visible).encode(x=axis)
     bands = base.mark_area(color="#48c7e9", opacity=.20).encode(
         y=alt.Y("Lower:Q", title="Demand (source units)", scale=alt.Scale(zero=False)), y2="Upper:Q",
@@ -101,7 +103,9 @@ def summary(run) -> None:
     total = points[TARGETS[-1]].dropna()
     peak = total.idxmax() if len(total) else None
     a.metric("Peak total demand", value_text(total.max()), help="Hourly average in source units.")
-    b.metric("Peak hour", display_stamp(peak, meta["timezone"]))
+    peak_clock = peak.tz_convert(meta["timezone"]) if peak is not None and peak.tzinfo else peak
+    b.metric("Peak hour", peak_clock.strftime("%d %b · %H:%M") if peak_clock is not None else "Unavailable",
+             help=display_stamp(peak, meta["timezone"]))
     age = meta["demand_age_hours"]
     c.metric("Demand data age", f"{age:,.1f} h" if age is not None else "Unavailable", help=meta["age_basis"])
     d.metric("System status", "Fallback active" if meta["fallback"] else "Forecast ready")
@@ -334,7 +338,7 @@ def main() -> None:
       h1, h2, h3 {letter-spacing: -.035em;}
     </style>""")
     with st.sidebar:
-        st.title("SmartGrid AI")
+        st.title("SmartGrid AI 2.0")
         page = st.radio("Workspace", ("Overview", "24-Hour Forecast", "Scenario Simulator", "Historical Analytics",
                                       "Model Performance", "Reliability Centre", "Actual Demand Tracking"))
     st.title(page)
