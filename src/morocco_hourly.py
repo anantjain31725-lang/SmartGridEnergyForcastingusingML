@@ -120,6 +120,12 @@ def forecast_next_24(
 
     history = history.sort_values(TIME_COLUMN).reset_index(drop=True)
     weather = weather.sort_values(TIME_COLUMN).reset_index(drop=True)
+    history[TIME_COLUMN] = pd.to_datetime(history[TIME_COLUMN])
+    weather[TIME_COLUMN] = pd.to_datetime(weather[TIME_COLUMN])
+    if history.empty or not history[TIME_COLUMN].diff().dropna().eq(pd.Timedelta(hours=1)).all() or not (
+        weather[TIME_COLUMN].diff().dropna().eq(pd.Timedelta(hours=1)).all()
+    ) or weather[TIME_COLUMN].iloc[0] - history[TIME_COLUMN].iloc[-1] != pd.Timedelta(hours=1):
+        raise ValueError("Legacy history and forecast must have consecutive, aligned hourly timestamps.")
     if len(history) < 168:
         raise ValueError("At least 168 historical hours are required for lag features.")
 
@@ -131,9 +137,9 @@ def forecast_next_24(
         if not spec:
             continue
 
-        values = pd.to_numeric(history[target], errors="coerce").dropna().astype(float).tolist()
-        if len(values) < 168:
-            raise ValueError(f"At least 168 valid readings are required for {target}.")
+        values = pd.to_numeric(history[target].tail(168), errors="coerce").astype(float).tolist()
+        if not np.isfinite(values).all():
+            raise ValueError(f"At least 168 consecutive valid readings are required for {target}.")
 
         predictions = []
         for _, wx in weather.iterrows():
@@ -169,7 +175,9 @@ def forecast_next_24(
 
     if "Power demand" in models_dict:
         spec_total = models_dict["Power demand"]
-        values_total = pd.to_numeric(history["Power demand"], errors="coerce").dropna().astype(float).tolist()
+        values_total = pd.to_numeric(history["Power demand"].tail(168), errors="coerce").astype(float).tolist()
+        if not np.isfinite(values_total).all():
+            raise ValueError("At least 168 consecutive valid total demand readings are required.")
         total_preds = []
         for _, wx in weather.iterrows():
             timestamp = pd.Timestamp(wx[TIME_COLUMN])
@@ -208,12 +216,13 @@ def add_empirical_bands(
     coverage: float = 0.90,
     minimum_samples: int = 20,
 ) -> pd.DataFrame:
+    """Expose unavailable legacy bounds; use the v2 calibration for valid intervals."""
     output = forecast.copy()
     for target in TARGETS:
         lower_name = f"{target}_lower_{int(coverage * 100)}"
         upper_name = f"{target}_upper_{int(coverage * 100)}"
-        output[lower_name] = np.maximum(0.0, output[target] * 0.94)
-        output[upper_name] = output[target] * 1.06
+        output[lower_name] = np.nan
+        output[upper_name] = np.nan
     return output
 
 

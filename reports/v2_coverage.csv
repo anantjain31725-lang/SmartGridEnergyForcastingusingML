@@ -1,0 +1,1009 @@
+target,model,nominal_pct,lead,samples,coverage_pct
+demand_zone_1_mw,hgb_recursive,80,1,182,70.32967
+demand_zone_1_mw,hgb_recursive,80,2,182,67.58242
+demand_zone_1_mw,hgb_recursive,80,3,180,73.33333
+demand_zone_1_mw,hgb_recursive,80,4,178,64.04494
+demand_zone_1_mw,hgb_recursive,80,5,178,75.28090
+demand_zone_1_mw,hgb_recursive,80,6,177,79.09605
+demand_zone_1_mw,hgb_recursive,80,7,179,79.32961
+demand_zone_1_mw,hgb_recursive,80,8,181,77.90055
+demand_zone_1_mw,hgb_recursive,80,9,182,73.07692
+demand_zone_1_mw,hgb_recursive,80,10,178,77.52809
+demand_zone_1_mw,hgb_recursive,80,11,177,75.70621
+demand_zone_1_mw,hgb_recursive,80,12,178,74.71910
+demand_zone_1_mw,hgb_recursive,80,13,178,75.28090
+demand_zone_1_mw,hgb_recursive,80,14,178,75.28090
+demand_zone_1_mw,hgb_recursive,80,15,179,75.97765
+demand_zone_1_mw,hgb_recursive,80,16,174,72.98851
+demand_zone_1_mw,hgb_recursive,80,17,176,73.86364
+demand_zone_1_mw,hgb_recursive,80,18,179,74.30168
+demand_zone_1_mw,hgb_recursive,80,19,178,74.15730
+demand_zone_1_mw,hgb_recursive,80,20,180,70.00000
+demand_zone_1_mw,hgb_recursive,80,21,179,68.71508
+demand_zone_1_mw,hgb_recursive,80,22,183,68.85246
+demand_zone_1_mw,hgb_recursive,80,23,182,68.13187
+demand_zone_1_mw,hgb_recursive,80,24,190,67.36842
+demand_zone_1_mw,hgb_recursive,90,1,182,82.96703
+demand_zone_1_mw,hgb_recursive,90,2,182,83.51648
+demand_zone_1_mw,hgb_recursive,90,3,180,82.22222
+demand_zone_1_mw,hgb_recursive,90,4,178,88.20225
+demand_zone_1_mw,hgb_recursive,90,5,178,87.64045
+demand_zone_1_mw,hgb_recursive,90,6,177,85.87571
+demand_zone_1_mw,hgb_recursive,90,7,179,88.82682
+demand_zone_1_mw,hgb_recursive,90,8,181,86.74033
+demand_zone_1_mw,hgb_recursive,90,9,182,85.16484
+demand_zone_1_mw,hgb_recursive,90,10,178,86.51685
+demand_zone_1_mw,hgb_recursive,90,11,177,87.57062
+demand_zone_1_mw,hgb_recursive,90,12,178,84.83146
+demand_zone_1_mw,hgb_recursive,90,13,178,86.51685
+demand_zone_1_mw,hgb_recursive,90,14,178,87.64045
+demand_zone_1_mw,hgb_recursive,90,15,179,89.38547
+demand_zone_1_mw,hgb_recursive,90,16,174,86.20690
+demand_zone_1_mw,hgb_recursive,90,17,176,85.22727
+demand_zone_1_mw,hgb_recursive,90,18,179,83.79888
+demand_zone_1_mw,hgb_recursive,90,19,178,81.46067
+demand_zone_1_mw,hgb_recursive,90,20,180,85.55556
+demand_zone_1_mw,hgb_recursive,90,21,179,82.68156
+demand_zone_1_mw,hgb_recursive,90,22,183,81.96721
+demand_zone_1_mw,hgb_recursive,90,23,182,79.12088
+demand_zone_1_mw,hgb_recursive,90,24,190,79.47368
+demand_zone_1_mw,hgb_recursive,95,1,182,91.20879
+demand_zone_1_mw,hgb_recursive,95,2,182,89.01099
+demand_zone_1_mw,hgb_recursive,95,3,180,91.66667
+demand_zone_1_mw,hgb_recursive,95,4,178,95.50562
+demand_zone_1_mw,hgb_recursive,95,5,178,97.75281
+demand_zone_1_mw,hgb_recursive,95,6,177,97.74011
+demand_zone_1_mw,hgb_recursive,95,7,179,94.97207
+demand_zone_1_mw,hgb_recursive,95,8,181,93.37017
+demand_zone_1_mw,hgb_recursive,95,9,182,92.85714
+demand_zone_1_mw,hgb_recursive,95,10,178,91.01124
+demand_zone_1_mw,hgb_recursive,95,11,177,91.52542
+demand_zone_1_mw,hgb_recursive,95,12,178,91.01124
+demand_zone_1_mw,hgb_recursive,95,13,178,92.69663
+demand_zone_1_mw,hgb_recursive,95,14,178,94.94382
+demand_zone_1_mw,hgb_recursive,95,15,179,97.20670
+demand_zone_1_mw,hgb_recursive,95,16,174,95.97701
+demand_zone_1_mw,hgb_recursive,95,17,176,90.90909
+demand_zone_1_mw,hgb_recursive,95,18,179,89.94413
+demand_zone_1_mw,hgb_recursive,95,19,178,89.88764
+demand_zone_1_mw,hgb_recursive,95,20,180,89.44444
+demand_zone_1_mw,hgb_recursive,95,21,179,91.06145
+demand_zone_1_mw,hgb_recursive,95,22,183,90.16393
+demand_zone_1_mw,hgb_recursive,95,23,182,89.56044
+demand_zone_1_mw,hgb_recursive,95,24,190,88.94737
+demand_zone_1_mw,previous_day,80,1,182,73.07692
+demand_zone_1_mw,previous_day,80,2,182,73.07692
+demand_zone_1_mw,previous_day,80,3,180,71.66667
+demand_zone_1_mw,previous_day,80,4,178,73.59551
+demand_zone_1_mw,previous_day,80,5,178,80.33708
+demand_zone_1_mw,previous_day,80,6,177,78.53107
+demand_zone_1_mw,previous_day,80,7,179,78.21229
+demand_zone_1_mw,previous_day,80,8,181,76.79558
+demand_zone_1_mw,previous_day,80,9,182,76.37363
+demand_zone_1_mw,previous_day,80,10,178,74.15730
+demand_zone_1_mw,previous_day,80,11,177,76.27119
+demand_zone_1_mw,previous_day,80,12,178,72.47191
+demand_zone_1_mw,previous_day,80,13,178,76.40449
+demand_zone_1_mw,previous_day,80,14,178,76.96629
+demand_zone_1_mw,previous_day,80,15,179,77.65363
+demand_zone_1_mw,previous_day,80,16,174,79.88506
+demand_zone_1_mw,previous_day,80,17,176,78.40909
+demand_zone_1_mw,previous_day,80,18,179,78.77095
+demand_zone_1_mw,previous_day,80,19,178,77.52809
+demand_zone_1_mw,previous_day,80,20,180,75.00000
+demand_zone_1_mw,previous_day,80,21,179,78.21229
+demand_zone_1_mw,previous_day,80,22,183,75.95628
+demand_zone_1_mw,previous_day,80,23,182,74.17582
+demand_zone_1_mw,previous_day,80,24,190,72.10526
+demand_zone_1_mw,previous_day,90,1,182,86.26374
+demand_zone_1_mw,previous_day,90,2,182,86.26374
+demand_zone_1_mw,previous_day,90,3,180,87.77778
+demand_zone_1_mw,previous_day,90,4,178,89.32584
+demand_zone_1_mw,previous_day,90,5,178,88.20225
+demand_zone_1_mw,previous_day,90,6,177,87.57062
+demand_zone_1_mw,previous_day,90,7,179,86.59218
+demand_zone_1_mw,previous_day,90,8,181,87.84530
+demand_zone_1_mw,previous_day,90,9,182,86.26374
+demand_zone_1_mw,previous_day,90,10,178,87.07865
+demand_zone_1_mw,previous_day,90,11,177,87.57062
+demand_zone_1_mw,previous_day,90,12,178,87.07865
+demand_zone_1_mw,previous_day,90,13,178,87.64045
+demand_zone_1_mw,previous_day,90,14,178,87.07865
+demand_zone_1_mw,previous_day,90,15,179,87.15084
+demand_zone_1_mw,previous_day,90,16,174,88.50575
+demand_zone_1_mw,previous_day,90,17,176,88.06818
+demand_zone_1_mw,previous_day,90,18,179,88.82682
+demand_zone_1_mw,previous_day,90,19,178,87.07865
+demand_zone_1_mw,previous_day,90,20,180,84.44444
+demand_zone_1_mw,previous_day,90,21,179,88.26816
+demand_zone_1_mw,previous_day,90,22,183,87.43169
+demand_zone_1_mw,previous_day,90,23,182,86.81319
+demand_zone_1_mw,previous_day,90,24,190,85.78947
+demand_zone_1_mw,previous_day,95,1,182,89.56044
+demand_zone_1_mw,previous_day,95,2,182,90.65934
+demand_zone_1_mw,previous_day,95,3,180,92.22222
+demand_zone_1_mw,previous_day,95,4,178,93.82022
+demand_zone_1_mw,previous_day,95,5,178,92.13483
+demand_zone_1_mw,previous_day,95,6,177,92.09040
+demand_zone_1_mw,previous_day,95,7,179,92.73743
+demand_zone_1_mw,previous_day,95,8,181,92.26519
+demand_zone_1_mw,previous_day,95,9,182,93.40659
+demand_zone_1_mw,previous_day,95,10,178,93.82022
+demand_zone_1_mw,previous_day,95,11,177,95.48023
+demand_zone_1_mw,previous_day,95,12,178,94.94382
+demand_zone_1_mw,previous_day,95,13,178,93.82022
+demand_zone_1_mw,previous_day,95,14,178,92.69663
+demand_zone_1_mw,previous_day,95,15,179,92.73743
+demand_zone_1_mw,previous_day,95,16,174,92.52874
+demand_zone_1_mw,previous_day,95,17,176,94.31818
+demand_zone_1_mw,previous_day,95,18,179,92.17877
+demand_zone_1_mw,previous_day,95,19,178,91.01124
+demand_zone_1_mw,previous_day,95,20,180,91.11111
+demand_zone_1_mw,previous_day,95,21,179,91.62011
+demand_zone_1_mw,previous_day,95,22,183,90.16393
+demand_zone_1_mw,previous_day,95,23,182,90.65934
+demand_zone_1_mw,previous_day,95,24,190,88.42105
+demand_zone_1_mw,weekly_profile,80,1,182,74.17582
+demand_zone_1_mw,weekly_profile,80,2,180,73.88889
+demand_zone_1_mw,weekly_profile,80,3,180,75.00000
+demand_zone_1_mw,weekly_profile,80,4,177,74.57627
+demand_zone_1_mw,weekly_profile,80,5,177,73.44633
+demand_zone_1_mw,weekly_profile,80,6,177,68.92655
+demand_zone_1_mw,weekly_profile,80,7,179,67.03911
+demand_zone_1_mw,weekly_profile,80,8,178,69.10112
+demand_zone_1_mw,weekly_profile,80,9,179,72.62570
+demand_zone_1_mw,weekly_profile,80,10,177,69.49153
+demand_zone_1_mw,weekly_profile,80,11,176,68.18182
+demand_zone_1_mw,weekly_profile,80,12,177,70.05650
+demand_zone_1_mw,weekly_profile,80,13,177,68.36158
+demand_zone_1_mw,weekly_profile,80,14,176,59.65909
+demand_zone_1_mw,weekly_profile,80,15,178,65.16854
+demand_zone_1_mw,weekly_profile,80,16,174,66.09195
+demand_zone_1_mw,weekly_profile,80,17,176,67.04545
+demand_zone_1_mw,weekly_profile,80,18,177,66.66667
+demand_zone_1_mw,weekly_profile,80,19,178,63.48315
+demand_zone_1_mw,weekly_profile,80,20,178,62.35955
+demand_zone_1_mw,weekly_profile,80,21,179,62.01117
+demand_zone_1_mw,weekly_profile,80,22,180,61.66667
+demand_zone_1_mw,weekly_profile,80,23,182,60.98901
+demand_zone_1_mw,weekly_profile,80,24,190,67.89474
+demand_zone_1_mw,weekly_profile,90,1,182,82.96703
+demand_zone_1_mw,weekly_profile,90,2,180,88.88889
+demand_zone_1_mw,weekly_profile,90,3,180,89.44444
+demand_zone_1_mw,weekly_profile,90,4,177,91.52542
+demand_zone_1_mw,weekly_profile,90,5,177,89.26554
+demand_zone_1_mw,weekly_profile,90,6,177,84.74576
+demand_zone_1_mw,weekly_profile,90,7,179,83.24022
+demand_zone_1_mw,weekly_profile,90,8,178,82.58427
+demand_zone_1_mw,weekly_profile,90,9,179,81.56425
+demand_zone_1_mw,weekly_profile,90,10,177,85.31073
+demand_zone_1_mw,weekly_profile,90,11,176,84.65909
+demand_zone_1_mw,weekly_profile,90,12,177,79.66102
+demand_zone_1_mw,weekly_profile,90,13,177,83.05085
+demand_zone_1_mw,weekly_profile,90,14,176,84.09091
+demand_zone_1_mw,weekly_profile,90,15,178,82.02247
+demand_zone_1_mw,weekly_profile,90,16,174,85.05747
+demand_zone_1_mw,weekly_profile,90,17,176,82.95455
+demand_zone_1_mw,weekly_profile,90,18,177,79.09605
+demand_zone_1_mw,weekly_profile,90,19,178,82.58427
+demand_zone_1_mw,weekly_profile,90,20,178,81.46067
+demand_zone_1_mw,weekly_profile,90,21,179,82.12291
+demand_zone_1_mw,weekly_profile,90,22,180,86.11111
+demand_zone_1_mw,weekly_profile,90,23,182,85.16484
+demand_zone_1_mw,weekly_profile,90,24,190,85.26316
+demand_zone_1_mw,weekly_profile,95,1,182,91.75824
+demand_zone_1_mw,weekly_profile,95,2,180,92.22222
+demand_zone_1_mw,weekly_profile,95,3,180,94.44444
+demand_zone_1_mw,weekly_profile,95,4,177,94.91525
+demand_zone_1_mw,weekly_profile,95,5,177,95.48023
+demand_zone_1_mw,weekly_profile,95,6,177,94.91525
+demand_zone_1_mw,weekly_profile,95,7,179,95.53073
+demand_zone_1_mw,weekly_profile,95,8,178,89.88764
+demand_zone_1_mw,weekly_profile,95,9,179,91.06145
+demand_zone_1_mw,weekly_profile,95,10,177,90.96045
+demand_zone_1_mw,weekly_profile,95,11,176,93.18182
+demand_zone_1_mw,weekly_profile,95,12,177,90.39548
+demand_zone_1_mw,weekly_profile,95,13,177,89.83051
+demand_zone_1_mw,weekly_profile,95,14,176,97.15909
+demand_zone_1_mw,weekly_profile,95,15,178,95.50562
+demand_zone_1_mw,weekly_profile,95,16,174,91.95402
+demand_zone_1_mw,weekly_profile,95,17,176,88.63636
+demand_zone_1_mw,weekly_profile,95,18,177,89.26554
+demand_zone_1_mw,weekly_profile,95,19,178,93.82022
+demand_zone_1_mw,weekly_profile,95,20,178,93.25843
+demand_zone_1_mw,weekly_profile,95,21,179,92.17877
+demand_zone_1_mw,weekly_profile,95,22,180,89.44444
+demand_zone_1_mw,weekly_profile,95,23,182,91.20879
+demand_zone_1_mw,weekly_profile,95,24,190,93.68421
+demand_zone_2_mw,hgb_direct,80,1,182,69.23077
+demand_zone_2_mw,hgb_direct,80,2,182,68.13187
+demand_zone_2_mw,hgb_direct,80,3,180,63.33333
+demand_zone_2_mw,hgb_direct,80,4,178,64.04494
+demand_zone_2_mw,hgb_direct,80,5,178,69.66292
+demand_zone_2_mw,hgb_direct,80,6,177,70.62147
+demand_zone_2_mw,hgb_direct,80,7,179,62.01117
+demand_zone_2_mw,hgb_direct,80,8,181,63.53591
+demand_zone_2_mw,hgb_direct,80,9,182,65.93407
+demand_zone_2_mw,hgb_direct,80,10,178,58.42697
+demand_zone_2_mw,hgb_direct,80,11,177,64.97175
+demand_zone_2_mw,hgb_direct,80,12,178,60.67416
+demand_zone_2_mw,hgb_direct,80,13,178,68.53933
+demand_zone_2_mw,hgb_direct,80,14,178,62.92135
+demand_zone_2_mw,hgb_direct,80,15,179,67.59777
+demand_zone_2_mw,hgb_direct,80,16,174,67.81609
+demand_zone_2_mw,hgb_direct,80,17,176,68.18182
+demand_zone_2_mw,hgb_direct,80,18,179,61.45251
+demand_zone_2_mw,hgb_direct,80,19,178,57.86517
+demand_zone_2_mw,hgb_direct,80,20,180,56.66667
+demand_zone_2_mw,hgb_direct,80,21,179,60.89385
+demand_zone_2_mw,hgb_direct,80,22,183,59.56284
+demand_zone_2_mw,hgb_direct,80,23,182,54.94505
+demand_zone_2_mw,hgb_direct,80,24,190,55.26316
+demand_zone_2_mw,hgb_direct,90,1,182,79.67033
+demand_zone_2_mw,hgb_direct,90,2,182,79.67033
+demand_zone_2_mw,hgb_direct,90,3,180,83.33333
+demand_zone_2_mw,hgb_direct,90,4,178,83.70787
+demand_zone_2_mw,hgb_direct,90,5,178,86.51685
+demand_zone_2_mw,hgb_direct,90,6,177,82.48588
+demand_zone_2_mw,hgb_direct,90,7,179,79.32961
+demand_zone_2_mw,hgb_direct,90,8,181,83.42541
+demand_zone_2_mw,hgb_direct,90,9,182,77.47253
+demand_zone_2_mw,hgb_direct,90,10,178,79.77528
+demand_zone_2_mw,hgb_direct,90,11,177,77.40113
+demand_zone_2_mw,hgb_direct,90,12,178,76.40449
+demand_zone_2_mw,hgb_direct,90,13,178,79.21348
+demand_zone_2_mw,hgb_direct,90,14,178,78.08989
+demand_zone_2_mw,hgb_direct,90,15,179,81.00559
+demand_zone_2_mw,hgb_direct,90,16,174,79.31034
+demand_zone_2_mw,hgb_direct,90,17,176,84.65909
+demand_zone_2_mw,hgb_direct,90,18,179,77.65363
+demand_zone_2_mw,hgb_direct,90,19,178,73.03371
+demand_zone_2_mw,hgb_direct,90,20,180,76.66667
+demand_zone_2_mw,hgb_direct,90,21,179,77.65363
+demand_zone_2_mw,hgb_direct,90,22,183,75.95628
+demand_zone_2_mw,hgb_direct,90,23,182,76.37363
+demand_zone_2_mw,hgb_direct,90,24,190,81.57895
+demand_zone_2_mw,hgb_direct,95,1,182,88.46154
+demand_zone_2_mw,hgb_direct,95,2,182,85.16484
+demand_zone_2_mw,hgb_direct,95,3,180,87.77778
+demand_zone_2_mw,hgb_direct,95,4,178,91.57303
+demand_zone_2_mw,hgb_direct,95,5,178,92.69663
+demand_zone_2_mw,hgb_direct,95,6,177,94.35028
+demand_zone_2_mw,hgb_direct,95,7,179,90.50279
+demand_zone_2_mw,hgb_direct,95,8,181,87.29282
+demand_zone_2_mw,hgb_direct,95,9,182,87.91209
+demand_zone_2_mw,hgb_direct,95,10,178,88.20225
+demand_zone_2_mw,hgb_direct,95,11,177,89.83051
+demand_zone_2_mw,hgb_direct,95,12,178,90.44944
+demand_zone_2_mw,hgb_direct,95,13,178,86.51685
+demand_zone_2_mw,hgb_direct,95,14,178,88.76404
+demand_zone_2_mw,hgb_direct,95,15,179,91.62011
+demand_zone_2_mw,hgb_direct,95,16,174,91.37931
+demand_zone_2_mw,hgb_direct,95,17,176,92.04545
+demand_zone_2_mw,hgb_direct,95,18,179,86.59218
+demand_zone_2_mw,hgb_direct,95,19,178,88.20225
+demand_zone_2_mw,hgb_direct,95,20,180,91.11111
+demand_zone_2_mw,hgb_direct,95,21,179,89.38547
+demand_zone_2_mw,hgb_direct,95,22,183,90.71038
+demand_zone_2_mw,hgb_direct,95,23,182,86.26374
+demand_zone_2_mw,hgb_direct,95,24,190,90.52632
+demand_zone_2_mw,previous_day,80,1,182,76.37363
+demand_zone_2_mw,previous_day,80,2,182,72.52747
+demand_zone_2_mw,previous_day,80,3,180,70.00000
+demand_zone_2_mw,previous_day,80,4,178,68.53933
+demand_zone_2_mw,previous_day,80,5,178,73.59551
+demand_zone_2_mw,previous_day,80,6,177,75.14124
+demand_zone_2_mw,previous_day,80,7,179,75.97765
+demand_zone_2_mw,previous_day,80,8,181,79.00552
+demand_zone_2_mw,previous_day,80,9,182,75.27473
+demand_zone_2_mw,previous_day,80,10,178,78.08989
+demand_zone_2_mw,previous_day,80,11,177,81.35593
+demand_zone_2_mw,previous_day,80,12,178,76.40449
+demand_zone_2_mw,previous_day,80,13,178,77.52809
+demand_zone_2_mw,previous_day,80,14,178,79.77528
+demand_zone_2_mw,previous_day,80,15,179,79.32961
+demand_zone_2_mw,previous_day,80,16,174,80.45977
+demand_zone_2_mw,previous_day,80,17,176,77.84091
+demand_zone_2_mw,previous_day,80,18,179,75.41899
+demand_zone_2_mw,previous_day,80,19,178,74.71910
+demand_zone_2_mw,previous_day,80,20,180,73.88889
+demand_zone_2_mw,previous_day,80,21,179,75.41899
+demand_zone_2_mw,previous_day,80,22,183,78.14208
+demand_zone_2_mw,previous_day,80,23,182,74.17582
+demand_zone_2_mw,previous_day,80,24,190,74.21053
+demand_zone_2_mw,previous_day,90,1,182,83.51648
+demand_zone_2_mw,previous_day,90,2,182,83.51648
+demand_zone_2_mw,previous_day,90,3,180,80.00000
+demand_zone_2_mw,previous_day,90,4,178,86.51685
+demand_zone_2_mw,previous_day,90,5,178,92.69663
+demand_zone_2_mw,previous_day,90,6,177,90.39548
+demand_zone_2_mw,previous_day,90,7,179,87.70950
+demand_zone_2_mw,previous_day,90,8,181,87.29282
+demand_zone_2_mw,previous_day,90,9,182,88.46154
+demand_zone_2_mw,previous_day,90,10,178,89.88764
+demand_zone_2_mw,previous_day,90,11,177,91.52542
+demand_zone_2_mw,previous_day,90,12,178,91.57303
+demand_zone_2_mw,previous_day,90,13,178,90.44944
+demand_zone_2_mw,previous_day,90,14,178,88.76404
+demand_zone_2_mw,previous_day,90,15,179,89.38547
+demand_zone_2_mw,previous_day,90,16,174,91.37931
+demand_zone_2_mw,previous_day,90,17,176,89.20455
+demand_zone_2_mw,previous_day,90,18,179,90.50279
+demand_zone_2_mw,previous_day,90,19,178,92.69663
+demand_zone_2_mw,previous_day,90,20,180,89.44444
+demand_zone_2_mw,previous_day,90,21,179,91.62011
+demand_zone_2_mw,previous_day,90,22,183,87.97814
+demand_zone_2_mw,previous_day,90,23,182,84.06593
+demand_zone_2_mw,previous_day,90,24,190,83.15789
+demand_zone_2_mw,previous_day,95,1,182,96.15385
+demand_zone_2_mw,previous_day,95,2,182,95.05495
+demand_zone_2_mw,previous_day,95,3,180,93.88889
+demand_zone_2_mw,previous_day,95,4,178,94.94382
+demand_zone_2_mw,previous_day,95,5,178,96.62921
+demand_zone_2_mw,previous_day,95,6,177,97.17514
+demand_zone_2_mw,previous_day,95,7,179,96.08939
+demand_zone_2_mw,previous_day,95,8,181,93.37017
+demand_zone_2_mw,previous_day,95,9,182,93.95604
+demand_zone_2_mw,previous_day,95,10,178,93.25843
+demand_zone_2_mw,previous_day,95,11,177,96.04520
+demand_zone_2_mw,previous_day,95,12,178,97.19101
+demand_zone_2_mw,previous_day,95,13,178,97.19101
+demand_zone_2_mw,previous_day,95,14,178,96.62921
+demand_zone_2_mw,previous_day,95,15,179,96.08939
+demand_zone_2_mw,previous_day,95,16,174,97.70115
+demand_zone_2_mw,previous_day,95,17,176,97.15909
+demand_zone_2_mw,previous_day,95,18,179,95.53073
+demand_zone_2_mw,previous_day,95,19,178,95.50562
+demand_zone_2_mw,previous_day,95,20,180,95.55556
+demand_zone_2_mw,previous_day,95,21,179,96.64804
+demand_zone_2_mw,previous_day,95,22,183,95.08197
+demand_zone_2_mw,previous_day,95,23,182,96.15385
+demand_zone_2_mw,previous_day,95,24,190,96.31579
+demand_zone_2_mw,weekly_profile,80,1,182,69.23077
+demand_zone_2_mw,weekly_profile,80,2,180,70.55556
+demand_zone_2_mw,weekly_profile,80,3,180,66.66667
+demand_zone_2_mw,weekly_profile,80,4,177,70.05650
+demand_zone_2_mw,weekly_profile,80,5,177,70.05650
+demand_zone_2_mw,weekly_profile,80,6,177,67.79661
+demand_zone_2_mw,weekly_profile,80,7,179,68.15642
+demand_zone_2_mw,weekly_profile,80,8,178,64.60674
+demand_zone_2_mw,weekly_profile,80,9,179,65.92179
+demand_zone_2_mw,weekly_profile,80,10,177,68.36158
+demand_zone_2_mw,weekly_profile,80,11,176,66.47727
+demand_zone_2_mw,weekly_profile,80,12,177,66.66667
+demand_zone_2_mw,weekly_profile,80,13,177,66.66667
+demand_zone_2_mw,weekly_profile,80,14,176,61.36364
+demand_zone_2_mw,weekly_profile,80,15,178,62.35955
+demand_zone_2_mw,weekly_profile,80,16,174,66.09195
+demand_zone_2_mw,weekly_profile,80,17,176,66.47727
+demand_zone_2_mw,weekly_profile,80,18,177,63.84181
+demand_zone_2_mw,weekly_profile,80,19,178,69.10112
+demand_zone_2_mw,weekly_profile,80,20,178,65.73034
+demand_zone_2_mw,weekly_profile,80,21,179,64.24581
+demand_zone_2_mw,weekly_profile,80,22,180,60.00000
+demand_zone_2_mw,weekly_profile,80,23,182,60.43956
+demand_zone_2_mw,weekly_profile,80,24,190,59.47368
+demand_zone_2_mw,weekly_profile,90,1,182,80.21978
+demand_zone_2_mw,weekly_profile,90,2,180,83.88889
+demand_zone_2_mw,weekly_profile,90,3,180,87.77778
+demand_zone_2_mw,weekly_profile,90,4,177,89.83051
+demand_zone_2_mw,weekly_profile,90,5,177,87.57062
+demand_zone_2_mw,weekly_profile,90,6,177,84.18079
+demand_zone_2_mw,weekly_profile,90,7,179,81.00559
+demand_zone_2_mw,weekly_profile,90,8,178,80.89888
+demand_zone_2_mw,weekly_profile,90,9,179,80.44693
+demand_zone_2_mw,weekly_profile,90,10,177,84.74576
+demand_zone_2_mw,weekly_profile,90,11,176,84.65909
+demand_zone_2_mw,weekly_profile,90,12,177,83.05085
+demand_zone_2_mw,weekly_profile,90,13,177,83.05085
+demand_zone_2_mw,weekly_profile,90,14,176,78.97727
+demand_zone_2_mw,weekly_profile,90,15,178,89.88764
+demand_zone_2_mw,weekly_profile,90,16,174,86.20690
+demand_zone_2_mw,weekly_profile,90,17,176,80.11364
+demand_zone_2_mw,weekly_profile,90,18,177,79.66102
+demand_zone_2_mw,weekly_profile,90,19,178,83.70787
+demand_zone_2_mw,weekly_profile,90,20,178,83.70787
+demand_zone_2_mw,weekly_profile,90,21,179,84.91620
+demand_zone_2_mw,weekly_profile,90,22,180,83.33333
+demand_zone_2_mw,weekly_profile,90,23,182,82.96703
+demand_zone_2_mw,weekly_profile,90,24,190,85.78947
+demand_zone_2_mw,weekly_profile,95,1,182,95.05495
+demand_zone_2_mw,weekly_profile,95,2,180,95.55556
+demand_zone_2_mw,weekly_profile,95,3,180,95.55556
+demand_zone_2_mw,weekly_profile,95,4,177,94.35028
+demand_zone_2_mw,weekly_profile,95,5,177,96.04520
+demand_zone_2_mw,weekly_profile,95,6,177,91.52542
+demand_zone_2_mw,weekly_profile,95,7,179,92.17877
+demand_zone_2_mw,weekly_profile,95,8,178,94.38202
+demand_zone_2_mw,weekly_profile,95,9,179,93.85475
+demand_zone_2_mw,weekly_profile,95,10,177,96.61017
+demand_zone_2_mw,weekly_profile,95,11,176,95.45455
+demand_zone_2_mw,weekly_profile,95,12,177,96.04520
+demand_zone_2_mw,weekly_profile,95,13,177,96.61017
+demand_zone_2_mw,weekly_profile,95,14,176,96.59091
+demand_zone_2_mw,weekly_profile,95,15,178,92.69663
+demand_zone_2_mw,weekly_profile,95,16,174,91.95402
+demand_zone_2_mw,weekly_profile,95,17,176,93.75000
+demand_zone_2_mw,weekly_profile,95,18,177,97.17514
+demand_zone_2_mw,weekly_profile,95,19,178,94.94382
+demand_zone_2_mw,weekly_profile,95,20,178,94.94382
+demand_zone_2_mw,weekly_profile,95,21,179,94.41341
+demand_zone_2_mw,weekly_profile,95,22,180,95.00000
+demand_zone_2_mw,weekly_profile,95,23,182,94.50549
+demand_zone_2_mw,weekly_profile,95,24,190,94.21053
+demand_zone_3_mw,hgb_direct,80,1,182,63.73626
+demand_zone_3_mw,hgb_direct,80,2,182,65.38462
+demand_zone_3_mw,hgb_direct,80,3,180,59.44444
+demand_zone_3_mw,hgb_direct,80,4,178,60.11236
+demand_zone_3_mw,hgb_direct,80,5,178,66.29213
+demand_zone_3_mw,hgb_direct,80,6,177,67.23164
+demand_zone_3_mw,hgb_direct,80,7,179,63.12849
+demand_zone_3_mw,hgb_direct,80,8,181,62.43094
+demand_zone_3_mw,hgb_direct,80,9,182,61.53846
+demand_zone_3_mw,hgb_direct,80,10,178,65.16854
+demand_zone_3_mw,hgb_direct,80,11,177,66.66667
+demand_zone_3_mw,hgb_direct,80,12,178,60.67416
+demand_zone_3_mw,hgb_direct,80,13,178,65.73034
+demand_zone_3_mw,hgb_direct,80,14,178,69.10112
+demand_zone_3_mw,hgb_direct,80,15,179,69.27374
+demand_zone_3_mw,hgb_direct,80,16,174,74.71264
+demand_zone_3_mw,hgb_direct,80,17,176,70.45455
+demand_zone_3_mw,hgb_direct,80,18,179,67.59777
+demand_zone_3_mw,hgb_direct,80,19,178,62.92135
+demand_zone_3_mw,hgb_direct,80,20,180,58.88889
+demand_zone_3_mw,hgb_direct,80,21,179,69.83240
+demand_zone_3_mw,hgb_direct,80,22,183,62.29508
+demand_zone_3_mw,hgb_direct,80,23,182,58.24176
+demand_zone_3_mw,hgb_direct,80,24,190,56.31579
+demand_zone_3_mw,hgb_direct,90,1,182,79.12088
+demand_zone_3_mw,hgb_direct,90,2,182,76.92308
+demand_zone_3_mw,hgb_direct,90,3,180,71.66667
+demand_zone_3_mw,hgb_direct,90,4,178,79.21348
+demand_zone_3_mw,hgb_direct,90,5,178,78.08989
+demand_zone_3_mw,hgb_direct,90,6,177,76.27119
+demand_zone_3_mw,hgb_direct,90,7,179,82.12291
+demand_zone_3_mw,hgb_direct,90,8,181,71.82320
+demand_zone_3_mw,hgb_direct,90,9,182,75.27473
+demand_zone_3_mw,hgb_direct,90,10,178,76.96629
+demand_zone_3_mw,hgb_direct,90,11,177,81.35593
+demand_zone_3_mw,hgb_direct,90,12,178,78.65169
+demand_zone_3_mw,hgb_direct,90,13,178,82.58427
+demand_zone_3_mw,hgb_direct,90,14,178,84.26966
+demand_zone_3_mw,hgb_direct,90,15,179,87.70950
+demand_zone_3_mw,hgb_direct,90,16,174,86.20690
+demand_zone_3_mw,hgb_direct,90,17,176,82.95455
+demand_zone_3_mw,hgb_direct,90,18,179,82.12291
+demand_zone_3_mw,hgb_direct,90,19,178,77.52809
+demand_zone_3_mw,hgb_direct,90,20,180,82.22222
+demand_zone_3_mw,hgb_direct,90,21,179,84.35754
+demand_zone_3_mw,hgb_direct,90,22,183,78.68852
+demand_zone_3_mw,hgb_direct,90,23,182,74.17582
+demand_zone_3_mw,hgb_direct,90,24,190,81.05263
+demand_zone_3_mw,hgb_direct,95,1,182,87.91209
+demand_zone_3_mw,hgb_direct,95,2,182,83.51648
+demand_zone_3_mw,hgb_direct,95,3,180,81.11111
+demand_zone_3_mw,hgb_direct,95,4,178,92.13483
+demand_zone_3_mw,hgb_direct,95,5,178,92.13483
+demand_zone_3_mw,hgb_direct,95,6,177,90.39548
+demand_zone_3_mw,hgb_direct,95,7,179,86.03352
+demand_zone_3_mw,hgb_direct,95,8,181,82.32044
+demand_zone_3_mw,hgb_direct,95,9,182,91.20879
+demand_zone_3_mw,hgb_direct,95,10,178,85.95506
+demand_zone_3_mw,hgb_direct,95,11,177,90.96045
+demand_zone_3_mw,hgb_direct,95,12,178,92.13483
+demand_zone_3_mw,hgb_direct,95,13,178,92.13483
+demand_zone_3_mw,hgb_direct,95,14,178,95.50562
+demand_zone_3_mw,hgb_direct,95,15,179,94.41341
+demand_zone_3_mw,hgb_direct,95,16,174,93.67816
+demand_zone_3_mw,hgb_direct,95,17,176,88.06818
+demand_zone_3_mw,hgb_direct,95,18,179,85.47486
+demand_zone_3_mw,hgb_direct,95,19,178,95.50562
+demand_zone_3_mw,hgb_direct,95,20,180,88.88889
+demand_zone_3_mw,hgb_direct,95,21,179,91.06145
+demand_zone_3_mw,hgb_direct,95,22,183,91.25683
+demand_zone_3_mw,hgb_direct,95,23,182,93.40659
+demand_zone_3_mw,hgb_direct,95,24,190,92.63158
+demand_zone_3_mw,hgb_direct_weather,80,1,182,65.38462
+demand_zone_3_mw,hgb_direct_weather,80,2,182,68.68132
+demand_zone_3_mw,hgb_direct_weather,80,3,180,61.11111
+demand_zone_3_mw,hgb_direct_weather,80,4,178,62.35955
+demand_zone_3_mw,hgb_direct_weather,80,5,178,70.78652
+demand_zone_3_mw,hgb_direct_weather,80,6,177,71.75141
+demand_zone_3_mw,hgb_direct_weather,80,7,179,63.68715
+demand_zone_3_mw,hgb_direct_weather,80,8,181,63.53591
+demand_zone_3_mw,hgb_direct_weather,80,9,182,68.68132
+demand_zone_3_mw,hgb_direct_weather,80,10,178,67.41573
+demand_zone_3_mw,hgb_direct_weather,80,11,177,64.97175
+demand_zone_3_mw,hgb_direct_weather,80,12,178,56.17978
+demand_zone_3_mw,hgb_direct_weather,80,13,178,67.41573
+demand_zone_3_mw,hgb_direct_weather,80,14,178,67.41573
+demand_zone_3_mw,hgb_direct_weather,80,15,179,69.83240
+demand_zone_3_mw,hgb_direct_weather,80,16,174,75.86207
+demand_zone_3_mw,hgb_direct_weather,80,17,176,76.13636
+demand_zone_3_mw,hgb_direct_weather,80,18,179,70.39106
+demand_zone_3_mw,hgb_direct_weather,80,19,178,68.53933
+demand_zone_3_mw,hgb_direct_weather,80,20,180,63.88889
+demand_zone_3_mw,hgb_direct_weather,80,21,179,68.71508
+demand_zone_3_mw,hgb_direct_weather,80,22,183,61.20219
+demand_zone_3_mw,hgb_direct_weather,80,23,182,58.24176
+demand_zone_3_mw,hgb_direct_weather,80,24,190,58.42105
+demand_zone_3_mw,hgb_direct_weather,90,1,182,80.76923
+demand_zone_3_mw,hgb_direct_weather,90,2,182,74.72527
+demand_zone_3_mw,hgb_direct_weather,90,3,180,75.55556
+demand_zone_3_mw,hgb_direct_weather,90,4,178,78.08989
+demand_zone_3_mw,hgb_direct_weather,90,5,178,84.26966
+demand_zone_3_mw,hgb_direct_weather,90,6,177,81.35593
+demand_zone_3_mw,hgb_direct_weather,90,7,179,84.35754
+demand_zone_3_mw,hgb_direct_weather,90,8,181,77.34807
+demand_zone_3_mw,hgb_direct_weather,90,9,182,78.02198
+demand_zone_3_mw,hgb_direct_weather,90,10,178,80.33708
+demand_zone_3_mw,hgb_direct_weather,90,11,177,78.53107
+demand_zone_3_mw,hgb_direct_weather,90,12,178,76.96629
+demand_zone_3_mw,hgb_direct_weather,90,13,178,79.77528
+demand_zone_3_mw,hgb_direct_weather,90,14,178,84.26966
+demand_zone_3_mw,hgb_direct_weather,90,15,179,87.70950
+demand_zone_3_mw,hgb_direct_weather,90,16,174,89.08046
+demand_zone_3_mw,hgb_direct_weather,90,17,176,84.09091
+demand_zone_3_mw,hgb_direct_weather,90,18,179,78.21229
+demand_zone_3_mw,hgb_direct_weather,90,19,178,77.52809
+demand_zone_3_mw,hgb_direct_weather,90,20,180,81.66667
+demand_zone_3_mw,hgb_direct_weather,90,21,179,86.59218
+demand_zone_3_mw,hgb_direct_weather,90,22,183,79.78142
+demand_zone_3_mw,hgb_direct_weather,90,23,182,79.12088
+demand_zone_3_mw,hgb_direct_weather,90,24,190,81.57895
+demand_zone_3_mw,hgb_direct_weather,95,1,182,84.06593
+demand_zone_3_mw,hgb_direct_weather,95,2,182,85.71429
+demand_zone_3_mw,hgb_direct_weather,95,3,180,81.66667
+demand_zone_3_mw,hgb_direct_weather,95,4,178,91.01124
+demand_zone_3_mw,hgb_direct_weather,95,5,178,91.01124
+demand_zone_3_mw,hgb_direct_weather,95,6,177,90.39548
+demand_zone_3_mw,hgb_direct_weather,95,7,179,90.50279
+demand_zone_3_mw,hgb_direct_weather,95,8,181,90.60773
+demand_zone_3_mw,hgb_direct_weather,95,9,182,91.20879
+demand_zone_3_mw,hgb_direct_weather,95,10,178,88.20225
+demand_zone_3_mw,hgb_direct_weather,95,11,177,86.44068
+demand_zone_3_mw,hgb_direct_weather,95,12,178,89.32584
+demand_zone_3_mw,hgb_direct_weather,95,13,178,93.82022
+demand_zone_3_mw,hgb_direct_weather,95,14,178,93.82022
+demand_zone_3_mw,hgb_direct_weather,95,15,179,94.41341
+demand_zone_3_mw,hgb_direct_weather,95,16,174,93.10345
+demand_zone_3_mw,hgb_direct_weather,95,17,176,88.06818
+demand_zone_3_mw,hgb_direct_weather,95,18,179,86.59218
+demand_zone_3_mw,hgb_direct_weather,95,19,178,91.01124
+demand_zone_3_mw,hgb_direct_weather,95,20,180,92.22222
+demand_zone_3_mw,hgb_direct_weather,95,21,179,93.29609
+demand_zone_3_mw,hgb_direct_weather,95,22,183,92.89617
+demand_zone_3_mw,hgb_direct_weather,95,23,182,93.40659
+demand_zone_3_mw,hgb_direct_weather,95,24,190,92.63158
+demand_zone_3_mw,previous_day,80,1,182,74.17582
+demand_zone_3_mw,previous_day,80,2,182,69.78022
+demand_zone_3_mw,previous_day,80,3,180,68.33333
+demand_zone_3_mw,previous_day,80,4,178,74.15730
+demand_zone_3_mw,previous_day,80,5,178,75.84270
+demand_zone_3_mw,previous_day,80,6,177,75.70621
+demand_zone_3_mw,previous_day,80,7,179,77.65363
+demand_zone_3_mw,previous_day,80,8,181,79.00552
+demand_zone_3_mw,previous_day,80,9,182,76.92308
+demand_zone_3_mw,previous_day,80,10,178,77.52809
+demand_zone_3_mw,previous_day,80,11,177,77.40113
+demand_zone_3_mw,previous_day,80,12,178,78.65169
+demand_zone_3_mw,previous_day,80,13,178,78.65169
+demand_zone_3_mw,previous_day,80,14,178,78.08989
+demand_zone_3_mw,previous_day,80,15,179,77.65363
+demand_zone_3_mw,previous_day,80,16,174,82.18391
+demand_zone_3_mw,previous_day,80,17,176,81.25000
+demand_zone_3_mw,previous_day,80,18,179,78.21229
+demand_zone_3_mw,previous_day,80,19,178,76.96629
+demand_zone_3_mw,previous_day,80,20,180,71.66667
+demand_zone_3_mw,previous_day,80,21,179,75.97765
+demand_zone_3_mw,previous_day,80,22,183,75.40984
+demand_zone_3_mw,previous_day,80,23,182,73.07692
+demand_zone_3_mw,previous_day,80,24,190,73.68421
+demand_zone_3_mw,previous_day,90,1,182,90.10989
+demand_zone_3_mw,previous_day,90,2,182,87.36264
+demand_zone_3_mw,previous_day,90,3,180,82.22222
+demand_zone_3_mw,previous_day,90,4,178,87.07865
+demand_zone_3_mw,previous_day,90,5,178,88.76404
+demand_zone_3_mw,previous_day,90,6,177,89.26554
+demand_zone_3_mw,previous_day,90,7,179,87.15084
+demand_zone_3_mw,previous_day,90,8,181,88.95028
+demand_zone_3_mw,previous_day,90,9,182,88.46154
+demand_zone_3_mw,previous_day,90,10,178,89.88764
+demand_zone_3_mw,previous_day,90,11,177,89.26554
+demand_zone_3_mw,previous_day,90,12,178,87.07865
+demand_zone_3_mw,previous_day,90,13,178,89.32584
+demand_zone_3_mw,previous_day,90,14,178,87.64045
+demand_zone_3_mw,previous_day,90,15,179,88.82682
+demand_zone_3_mw,previous_day,90,16,174,91.95402
+demand_zone_3_mw,previous_day,90,17,176,89.77273
+demand_zone_3_mw,previous_day,90,18,179,91.62011
+demand_zone_3_mw,previous_day,90,19,178,92.69663
+demand_zone_3_mw,previous_day,90,20,180,88.88889
+demand_zone_3_mw,previous_day,90,21,179,91.06145
+demand_zone_3_mw,previous_day,90,22,183,90.71038
+demand_zone_3_mw,previous_day,90,23,182,87.36264
+demand_zone_3_mw,previous_day,90,24,190,82.63158
+demand_zone_3_mw,previous_day,95,1,182,95.60440
+demand_zone_3_mw,previous_day,95,2,182,93.95604
+demand_zone_3_mw,previous_day,95,3,180,91.66667
+demand_zone_3_mw,previous_day,95,4,178,96.06742
+demand_zone_3_mw,previous_day,95,5,178,97.75281
+demand_zone_3_mw,previous_day,95,6,177,97.74011
+demand_zone_3_mw,previous_day,95,7,179,94.41341
+demand_zone_3_mw,previous_day,95,8,181,94.47514
+demand_zone_3_mw,previous_day,95,9,182,90.65934
+demand_zone_3_mw,previous_day,95,10,178,92.13483
+demand_zone_3_mw,previous_day,95,11,177,94.35028
+demand_zone_3_mw,previous_day,95,12,178,93.82022
+demand_zone_3_mw,previous_day,95,13,178,93.82022
+demand_zone_3_mw,previous_day,95,14,178,91.57303
+demand_zone_3_mw,previous_day,95,15,179,92.73743
+demand_zone_3_mw,previous_day,95,16,174,96.55172
+demand_zone_3_mw,previous_day,95,17,176,96.02273
+demand_zone_3_mw,previous_day,95,18,179,94.41341
+demand_zone_3_mw,previous_day,95,19,178,96.06742
+demand_zone_3_mw,previous_day,95,20,180,92.77778
+demand_zone_3_mw,previous_day,95,21,179,94.97207
+demand_zone_3_mw,previous_day,95,22,183,96.17486
+demand_zone_3_mw,previous_day,95,23,182,93.40659
+demand_zone_3_mw,previous_day,95,24,190,95.78947
+demand_zone_3_mw,weekly_profile,80,1,182,67.03297
+demand_zone_3_mw,weekly_profile,80,2,180,70.00000
+demand_zone_3_mw,weekly_profile,80,3,180,69.44444
+demand_zone_3_mw,weekly_profile,80,4,177,67.23164
+demand_zone_3_mw,weekly_profile,80,5,177,68.36158
+demand_zone_3_mw,weekly_profile,80,6,177,69.49153
+demand_zone_3_mw,weekly_profile,80,7,179,66.48045
+demand_zone_3_mw,weekly_profile,80,8,178,66.29213
+demand_zone_3_mw,weekly_profile,80,9,179,68.71508
+demand_zone_3_mw,weekly_profile,80,10,177,70.05650
+demand_zone_3_mw,weekly_profile,80,11,176,64.20455
+demand_zone_3_mw,weekly_profile,80,12,177,63.27684
+demand_zone_3_mw,weekly_profile,80,13,177,68.36158
+demand_zone_3_mw,weekly_profile,80,14,176,64.20455
+demand_zone_3_mw,weekly_profile,80,15,178,64.60674
+demand_zone_3_mw,weekly_profile,80,16,174,68.39080
+demand_zone_3_mw,weekly_profile,80,17,176,65.90909
+demand_zone_3_mw,weekly_profile,80,18,177,67.79661
+demand_zone_3_mw,weekly_profile,80,19,178,66.85393
+demand_zone_3_mw,weekly_profile,80,20,178,64.60674
+demand_zone_3_mw,weekly_profile,80,21,179,63.12849
+demand_zone_3_mw,weekly_profile,80,22,180,63.33333
+demand_zone_3_mw,weekly_profile,80,23,182,60.98901
+demand_zone_3_mw,weekly_profile,80,24,190,60.52632
+demand_zone_3_mw,weekly_profile,90,1,182,80.21978
+demand_zone_3_mw,weekly_profile,90,2,180,85.00000
+demand_zone_3_mw,weekly_profile,90,3,180,84.44444
+demand_zone_3_mw,weekly_profile,90,4,177,85.31073
+demand_zone_3_mw,weekly_profile,90,5,177,83.61582
+demand_zone_3_mw,weekly_profile,90,6,177,83.61582
+demand_zone_3_mw,weekly_profile,90,7,179,81.56425
+demand_zone_3_mw,weekly_profile,90,8,178,85.39326
+demand_zone_3_mw,weekly_profile,90,9,179,86.03352
+demand_zone_3_mw,weekly_profile,90,10,177,85.31073
+demand_zone_3_mw,weekly_profile,90,11,176,88.06818
+demand_zone_3_mw,weekly_profile,90,12,177,83.05085
+demand_zone_3_mw,weekly_profile,90,13,177,84.18079
+demand_zone_3_mw,weekly_profile,90,14,176,81.25000
+demand_zone_3_mw,weekly_profile,90,15,178,83.14607
+demand_zone_3_mw,weekly_profile,90,16,174,84.48276
+demand_zone_3_mw,weekly_profile,90,17,176,82.38636
+demand_zone_3_mw,weekly_profile,90,18,177,83.05085
+demand_zone_3_mw,weekly_profile,90,19,178,84.83146
+demand_zone_3_mw,weekly_profile,90,20,178,83.70787
+demand_zone_3_mw,weekly_profile,90,21,179,86.03352
+demand_zone_3_mw,weekly_profile,90,22,180,86.66667
+demand_zone_3_mw,weekly_profile,90,23,182,80.76923
+demand_zone_3_mw,weekly_profile,90,24,190,79.47368
+demand_zone_3_mw,weekly_profile,95,1,182,95.60440
+demand_zone_3_mw,weekly_profile,95,2,180,93.33333
+demand_zone_3_mw,weekly_profile,95,3,180,95.00000
+demand_zone_3_mw,weekly_profile,95,4,177,98.87006
+demand_zone_3_mw,weekly_profile,95,5,177,92.09040
+demand_zone_3_mw,weekly_profile,95,6,177,92.09040
+demand_zone_3_mw,weekly_profile,95,7,179,93.29609
+demand_zone_3_mw,weekly_profile,95,8,178,96.06742
+demand_zone_3_mw,weekly_profile,95,9,179,94.41341
+demand_zone_3_mw,weekly_profile,95,10,177,96.61017
+demand_zone_3_mw,weekly_profile,95,11,176,96.02273
+demand_zone_3_mw,weekly_profile,95,12,177,96.04520
+demand_zone_3_mw,weekly_profile,95,13,177,91.52542
+demand_zone_3_mw,weekly_profile,95,14,176,95.45455
+demand_zone_3_mw,weekly_profile,95,15,178,93.82022
+demand_zone_3_mw,weekly_profile,95,16,174,91.37931
+demand_zone_3_mw,weekly_profile,95,17,176,90.90909
+demand_zone_3_mw,weekly_profile,95,18,177,94.91525
+demand_zone_3_mw,weekly_profile,95,19,178,94.94382
+demand_zone_3_mw,weekly_profile,95,20,178,92.69663
+demand_zone_3_mw,weekly_profile,95,21,179,94.41341
+demand_zone_3_mw,weekly_profile,95,22,180,96.11111
+demand_zone_3_mw,weekly_profile,95,23,182,96.15385
+demand_zone_3_mw,weekly_profile,95,24,190,96.84211
+Power demand,hgb_direct,80,1,182,73.62637
+Power demand,hgb_direct,80,2,182,71.42857
+Power demand,hgb_direct,80,3,180,66.66667
+Power demand,hgb_direct,80,4,178,66.29213
+Power demand,hgb_direct,80,5,178,72.47191
+Power demand,hgb_direct,80,6,177,71.75141
+Power demand,hgb_direct,80,7,179,64.24581
+Power demand,hgb_direct,80,8,181,65.74586
+Power demand,hgb_direct,80,9,182,57.14286
+Power demand,hgb_direct,80,10,178,58.42697
+Power demand,hgb_direct,80,11,177,55.93220
+Power demand,hgb_direct,80,12,178,55.61798
+Power demand,hgb_direct,80,13,178,60.11236
+Power demand,hgb_direct,80,14,178,60.67416
+Power demand,hgb_direct,80,15,179,60.33520
+Power demand,hgb_direct,80,16,174,64.36782
+Power demand,hgb_direct,80,17,176,64.77273
+Power demand,hgb_direct,80,18,179,60.33520
+Power demand,hgb_direct,80,19,178,55.05618
+Power demand,hgb_direct,80,20,180,55.55556
+Power demand,hgb_direct,80,21,179,59.77654
+Power demand,hgb_direct,80,22,183,54.09836
+Power demand,hgb_direct,80,23,182,57.69231
+Power demand,hgb_direct,80,24,190,60.00000
+Power demand,hgb_direct,90,1,182,85.16484
+Power demand,hgb_direct,90,2,182,82.41758
+Power demand,hgb_direct,90,3,180,75.55556
+Power demand,hgb_direct,90,4,178,85.95506
+Power demand,hgb_direct,90,5,178,86.51685
+Power demand,hgb_direct,90,6,177,85.87571
+Power demand,hgb_direct,90,7,179,79.88827
+Power demand,hgb_direct,90,8,181,76.24309
+Power demand,hgb_direct,90,9,182,73.62637
+Power demand,hgb_direct,90,10,178,76.40449
+Power demand,hgb_direct,90,11,177,80.22599
+Power demand,hgb_direct,90,12,178,74.71910
+Power demand,hgb_direct,90,13,178,75.84270
+Power demand,hgb_direct,90,14,178,80.89888
+Power demand,hgb_direct,90,15,179,80.44693
+Power demand,hgb_direct,90,16,174,81.60920
+Power demand,hgb_direct,90,17,176,80.68182
+Power demand,hgb_direct,90,18,179,77.09497
+Power demand,hgb_direct,90,19,178,75.28090
+Power demand,hgb_direct,90,20,180,81.11111
+Power demand,hgb_direct,90,21,179,84.35754
+Power demand,hgb_direct,90,22,183,77.04918
+Power demand,hgb_direct,90,23,182,80.21978
+Power demand,hgb_direct,90,24,190,77.89474
+Power demand,hgb_direct,95,1,182,91.75824
+Power demand,hgb_direct,95,2,182,88.46154
+Power demand,hgb_direct,95,3,180,87.77778
+Power demand,hgb_direct,95,4,178,94.94382
+Power demand,hgb_direct,95,5,178,91.57303
+Power demand,hgb_direct,95,6,177,93.22034
+Power demand,hgb_direct,95,7,179,91.06145
+Power demand,hgb_direct,95,8,181,87.84530
+Power demand,hgb_direct,95,9,182,87.36264
+Power demand,hgb_direct,95,10,178,88.20225
+Power demand,hgb_direct,95,11,177,91.52542
+Power demand,hgb_direct,95,12,178,92.13483
+Power demand,hgb_direct,95,13,178,90.44944
+Power demand,hgb_direct,95,14,178,87.07865
+Power demand,hgb_direct,95,15,179,93.29609
+Power demand,hgb_direct,95,16,174,91.37931
+Power demand,hgb_direct,95,17,176,87.50000
+Power demand,hgb_direct,95,18,179,87.15084
+Power demand,hgb_direct,95,19,178,86.51685
+Power demand,hgb_direct,95,20,180,88.88889
+Power demand,hgb_direct,95,21,179,90.50279
+Power demand,hgb_direct,95,22,183,91.80328
+Power demand,hgb_direct,95,23,182,87.36264
+Power demand,hgb_direct,95,24,190,89.47368
+Power demand,hgb_direct_weather,80,1,182,71.42857
+Power demand,hgb_direct_weather,80,2,182,68.68132
+Power demand,hgb_direct_weather,80,3,180,69.44444
+Power demand,hgb_direct_weather,80,4,178,70.22472
+Power demand,hgb_direct_weather,80,5,178,78.65169
+Power demand,hgb_direct_weather,80,6,177,75.14124
+Power demand,hgb_direct_weather,80,7,179,70.94972
+Power demand,hgb_direct_weather,80,8,181,67.40331
+Power demand,hgb_direct_weather,80,9,182,63.18681
+Power demand,hgb_direct_weather,80,10,178,64.04494
+Power demand,hgb_direct_weather,80,11,177,63.84181
+Power demand,hgb_direct_weather,80,12,178,57.30337
+Power demand,hgb_direct_weather,80,13,178,62.35955
+Power demand,hgb_direct_weather,80,14,178,65.73034
+Power demand,hgb_direct_weather,80,15,179,63.68715
+Power demand,hgb_direct_weather,80,16,174,62.64368
+Power demand,hgb_direct_weather,80,17,176,63.63636
+Power demand,hgb_direct_weather,80,18,179,59.21788
+Power demand,hgb_direct_weather,80,19,178,53.93258
+Power demand,hgb_direct_weather,80,20,180,61.11111
+Power demand,hgb_direct_weather,80,21,179,63.68715
+Power demand,hgb_direct_weather,80,22,183,56.28415
+Power demand,hgb_direct_weather,80,23,182,61.53846
+Power demand,hgb_direct_weather,80,24,190,60.00000
+Power demand,hgb_direct_weather,90,1,182,83.51648
+Power demand,hgb_direct_weather,90,2,182,83.51648
+Power demand,hgb_direct_weather,90,3,180,78.33333
+Power demand,hgb_direct_weather,90,4,178,83.14607
+Power demand,hgb_direct_weather,90,5,178,84.26966
+Power demand,hgb_direct_weather,90,6,177,85.31073
+Power demand,hgb_direct_weather,90,7,179,81.56425
+Power demand,hgb_direct_weather,90,8,181,76.79558
+Power demand,hgb_direct_weather,90,9,182,77.47253
+Power demand,hgb_direct_weather,90,10,178,76.40449
+Power demand,hgb_direct_weather,90,11,177,76.83616
+Power demand,hgb_direct_weather,90,12,178,74.71910
+Power demand,hgb_direct_weather,90,13,178,75.28090
+Power demand,hgb_direct_weather,90,14,178,79.77528
+Power demand,hgb_direct_weather,90,15,179,82.12291
+Power demand,hgb_direct_weather,90,16,174,81.60920
+Power demand,hgb_direct_weather,90,17,176,79.54545
+Power demand,hgb_direct_weather,90,18,179,77.65363
+Power demand,hgb_direct_weather,90,19,178,74.71910
+Power demand,hgb_direct_weather,90,20,180,77.22222
+Power demand,hgb_direct_weather,90,21,179,81.00559
+Power demand,hgb_direct_weather,90,22,183,77.59563
+Power demand,hgb_direct_weather,90,23,182,77.47253
+Power demand,hgb_direct_weather,90,24,190,82.63158
+Power demand,hgb_direct_weather,95,1,182,89.56044
+Power demand,hgb_direct_weather,95,2,182,88.46154
+Power demand,hgb_direct_weather,95,3,180,85.00000
+Power demand,hgb_direct_weather,95,4,178,88.20225
+Power demand,hgb_direct_weather,95,5,178,92.13483
+Power demand,hgb_direct_weather,95,6,177,90.39548
+Power demand,hgb_direct_weather,95,7,179,88.26816
+Power demand,hgb_direct_weather,95,8,181,86.74033
+Power demand,hgb_direct_weather,95,9,182,86.81319
+Power demand,hgb_direct_weather,95,10,178,86.51685
+Power demand,hgb_direct_weather,95,11,177,89.26554
+Power demand,hgb_direct_weather,95,12,178,89.32584
+Power demand,hgb_direct_weather,95,13,178,89.88764
+Power demand,hgb_direct_weather,95,14,178,85.95506
+Power demand,hgb_direct_weather,95,15,179,86.59218
+Power demand,hgb_direct_weather,95,16,174,89.65517
+Power demand,hgb_direct_weather,95,17,176,87.50000
+Power demand,hgb_direct_weather,95,18,179,88.82682
+Power demand,hgb_direct_weather,95,19,178,85.39326
+Power demand,hgb_direct_weather,95,20,180,90.00000
+Power demand,hgb_direct_weather,95,21,179,92.17877
+Power demand,hgb_direct_weather,95,22,183,91.80328
+Power demand,hgb_direct_weather,95,23,182,84.06593
+Power demand,hgb_direct_weather,95,24,190,89.47368
+Power demand,previous_day,80,1,182,75.27473
+Power demand,previous_day,80,2,182,74.72527
+Power demand,previous_day,80,3,180,68.88889
+Power demand,previous_day,80,4,178,68.53933
+Power demand,previous_day,80,5,178,73.03371
+Power demand,previous_day,80,6,177,75.70621
+Power demand,previous_day,80,7,179,75.41899
+Power demand,previous_day,80,8,181,80.11050
+Power demand,previous_day,80,9,182,78.57143
+Power demand,previous_day,80,10,178,76.40449
+Power demand,previous_day,80,11,177,77.96610
+Power demand,previous_day,80,12,178,75.84270
+Power demand,previous_day,80,13,178,78.08989
+Power demand,previous_day,80,14,178,78.65169
+Power demand,previous_day,80,15,179,80.44693
+Power demand,previous_day,80,16,174,81.03448
+Power demand,previous_day,80,17,176,80.68182
+Power demand,previous_day,80,18,179,78.21229
+Power demand,previous_day,80,19,178,76.40449
+Power demand,previous_day,80,20,180,74.44444
+Power demand,previous_day,80,21,179,77.65363
+Power demand,previous_day,80,22,183,78.14208
+Power demand,previous_day,80,23,182,74.72527
+Power demand,previous_day,80,24,190,73.68421
+Power demand,previous_day,90,1,182,84.06593
+Power demand,previous_day,90,2,182,81.86813
+Power demand,previous_day,90,3,180,80.55556
+Power demand,previous_day,90,4,178,85.39326
+Power demand,previous_day,90,5,178,91.57303
+Power demand,previous_day,90,6,177,89.83051
+Power demand,previous_day,90,7,179,87.15084
+Power demand,previous_day,90,8,181,86.18785
+Power demand,previous_day,90,9,182,87.91209
+Power demand,previous_day,90,10,178,92.13483
+Power demand,previous_day,90,11,177,93.22034
+Power demand,previous_day,90,12,178,91.01124
+Power demand,previous_day,90,13,178,92.13483
+Power demand,previous_day,90,14,178,87.64045
+Power demand,previous_day,90,15,179,90.50279
+Power demand,previous_day,90,16,174,91.95402
+Power demand,previous_day,90,17,176,90.90909
+Power demand,previous_day,90,18,179,91.62011
+Power demand,previous_day,90,19,178,91.01124
+Power demand,previous_day,90,20,180,89.44444
+Power demand,previous_day,90,21,179,93.29609
+Power demand,previous_day,90,22,183,91.25683
+Power demand,previous_day,90,23,182,86.81319
+Power demand,previous_day,90,24,190,84.21053
+Power demand,previous_day,95,1,182,96.70330
+Power demand,previous_day,95,2,182,93.95604
+Power demand,previous_day,95,3,180,93.33333
+Power demand,previous_day,95,4,178,95.50562
+Power demand,previous_day,95,5,178,96.06742
+Power demand,previous_day,95,6,177,97.17514
+Power demand,previous_day,95,7,179,96.08939
+Power demand,previous_day,95,8,181,93.37017
+Power demand,previous_day,95,9,182,92.30769
+Power demand,previous_day,95,10,178,93.82022
+Power demand,previous_day,95,11,177,94.91525
+Power demand,previous_day,95,12,178,96.62921
+Power demand,previous_day,95,13,178,97.19101
+Power demand,previous_day,95,14,178,94.94382
+Power demand,previous_day,95,15,179,94.97207
+Power demand,previous_day,95,16,174,96.55172
+Power demand,previous_day,95,17,176,95.45455
+Power demand,previous_day,95,18,179,97.20670
+Power demand,previous_day,95,19,178,96.06742
+Power demand,previous_day,95,20,180,96.11111
+Power demand,previous_day,95,21,179,95.53073
+Power demand,previous_day,95,22,183,95.08197
+Power demand,previous_day,95,23,182,93.95604
+Power demand,previous_day,95,24,190,94.21053
+Power demand,weekly_profile,80,1,182,68.13187
+Power demand,weekly_profile,80,2,180,73.88889
+Power demand,weekly_profile,80,3,180,66.66667
+Power demand,weekly_profile,80,4,177,69.49153
+Power demand,weekly_profile,80,5,177,69.49153
+Power demand,weekly_profile,80,6,177,67.23164
+Power demand,weekly_profile,80,7,179,68.15642
+Power demand,weekly_profile,80,8,178,65.73034
+Power demand,weekly_profile,80,9,179,68.71508
+Power demand,weekly_profile,80,10,177,67.23164
+Power demand,weekly_profile,80,11,176,66.47727
+Power demand,weekly_profile,80,12,177,65.53672
+Power demand,weekly_profile,80,13,177,67.23164
+Power demand,weekly_profile,80,14,176,66.47727
+Power demand,weekly_profile,80,15,178,65.16854
+Power demand,weekly_profile,80,16,174,63.79310
+Power demand,weekly_profile,80,17,176,69.88636
+Power demand,weekly_profile,80,18,177,68.36158
+Power demand,weekly_profile,80,19,178,66.85393
+Power demand,weekly_profile,80,20,178,64.04494
+Power demand,weekly_profile,80,21,179,63.68715
+Power demand,weekly_profile,80,22,180,63.33333
+Power demand,weekly_profile,80,23,182,58.79121
+Power demand,weekly_profile,80,24,190,59.47368
+Power demand,weekly_profile,90,1,182,84.06593
+Power demand,weekly_profile,90,2,180,83.33333
+Power demand,weekly_profile,90,3,180,87.77778
+Power demand,weekly_profile,90,4,177,91.52542
+Power demand,weekly_profile,90,5,177,88.70056
+Power demand,weekly_profile,90,6,177,83.05085
+Power demand,weekly_profile,90,7,179,79.32961
+Power demand,weekly_profile,90,8,178,80.33708
+Power demand,weekly_profile,90,9,179,83.79888
+Power demand,weekly_profile,90,10,177,84.18079
+Power demand,weekly_profile,90,11,176,83.52273
+Power demand,weekly_profile,90,12,177,82.48588
+Power demand,weekly_profile,90,13,177,85.31073
+Power demand,weekly_profile,90,14,176,82.95455
+Power demand,weekly_profile,90,15,178,85.39326
+Power demand,weekly_profile,90,16,174,83.90805
+Power demand,weekly_profile,90,17,176,85.22727
+Power demand,weekly_profile,90,18,177,81.92090
+Power demand,weekly_profile,90,19,178,84.83146
+Power demand,weekly_profile,90,20,178,84.83146
+Power demand,weekly_profile,90,21,179,86.03352
+Power demand,weekly_profile,90,22,180,85.00000
+Power demand,weekly_profile,90,23,182,84.61538
+Power demand,weekly_profile,90,24,190,84.21053
+Power demand,weekly_profile,95,1,182,95.60440
+Power demand,weekly_profile,95,2,180,95.55556
+Power demand,weekly_profile,95,3,180,95.55556
+Power demand,weekly_profile,95,4,177,94.35028
+Power demand,weekly_profile,95,5,177,94.91525
+Power demand,weekly_profile,95,6,177,96.04520
+Power demand,weekly_profile,95,7,179,93.29609
+Power demand,weekly_profile,95,8,178,92.69663
+Power demand,weekly_profile,95,9,179,92.17877
+Power demand,weekly_profile,95,10,177,94.91525
+Power demand,weekly_profile,95,11,176,93.75000
+Power demand,weekly_profile,95,12,177,94.91525
+Power demand,weekly_profile,95,13,177,94.35028
+Power demand,weekly_profile,95,14,176,93.75000
+Power demand,weekly_profile,95,15,178,93.25843
+Power demand,weekly_profile,95,16,174,89.65517
+Power demand,weekly_profile,95,17,176,90.90909
+Power demand,weekly_profile,95,18,177,92.09040
+Power demand,weekly_profile,95,19,178,96.06742
+Power demand,weekly_profile,95,20,178,93.25843
+Power demand,weekly_profile,95,21,179,92.73743
+Power demand,weekly_profile,95,22,180,96.11111
+Power demand,weekly_profile,95,23,182,95.05495
+Power demand,weekly_profile,95,24,190,94.21053

@@ -1,0 +1,44 @@
+{
+  "version": "2.0-67d04fe3ed",
+  "fit_end": "2023-03-05 00:00:00",
+  "selection_end": "2023-10-07 00:00:00",
+  "calibration_end": "2024-05-10 00:00:00",
+  "test_end": "2024-12-12 01:00:00",
+  "candidate_origins": {
+    "selection": 207,
+    "calibration": 207,
+    "test": 207
+  },
+  "selected": {
+    "demand_zone_1_mw": {
+      "historical": "hgb_recursive",
+      "live": "hgb_recursive",
+      "legacy": "legacy_hgb",
+      "fallback": "previous_day",
+      "scenario": "hgb_recursive_weather"
+    },
+    "demand_zone_2_mw": {
+      "historical": "hgb_direct",
+      "live": "hgb_direct",
+      "legacy": "legacy_hgb",
+      "fallback": "previous_day",
+      "scenario": "hgb_recursive_weather"
+    },
+    "demand_zone_3_mw": {
+      "historical": "hgb_direct_weather",
+      "live": "hgb_direct",
+      "legacy": "legacy_hgb",
+      "fallback": "previous_day",
+      "scenario": "hgb_direct_weather"
+    },
+    "Power demand": {
+      "historical": "hgb_direct_weather",
+      "live": "hgb_direct",
+      "legacy": "legacy_hgb",
+      "fallback": "previous_day",
+      "scenario": "hgb_direct_weather"
+    }
+  },
+  "train_seconds": 93.83,
+  "artifact_bytes": 1926297
+}

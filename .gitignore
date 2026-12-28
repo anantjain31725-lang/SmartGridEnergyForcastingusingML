@@ -9,4 +9,7 @@ __pycache__/
 # Raw and full 5-minute training datasets (>100MB, excluded from GitHub)
 data/df_3_zones_final.csv
 data/processed/clean_3_zones_5min.csv
+data/observed/
+.pytest_cache/
+.streamlit/secrets.toml
 
