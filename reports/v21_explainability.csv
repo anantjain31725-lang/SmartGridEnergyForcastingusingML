@@ -1,0 +1,241 @@
+target,group,lead,origins,mean_absolute_effect,mean_signed_effect
+Power demand,Calendar and lead,1,40,211.156300,-67.580184
+Power demand,Calendar and lead,2,40,236.332082,-50.306571
+Power demand,Calendar and lead,3,40,251.399923,-69.135642
+Power demand,Calendar and lead,4,40,232.456730,-50.918304
+Power demand,Calendar and lead,5,40,236.487452,-45.032397
+Power demand,Calendar and lead,6,40,236.887320,-37.863600
+Power demand,Calendar and lead,7,40,252.093665,-35.184560
+Power demand,Calendar and lead,8,40,240.289750,-12.202096
+Power demand,Calendar and lead,9,40,234.245879,-3.226649
+Power demand,Calendar and lead,10,40,230.917580,-18.769263
+Power demand,Calendar and lead,11,40,227.464601,-18.920329
+Power demand,Calendar and lead,12,40,242.487184,-44.782181
+Power demand,Calendar and lead,13,40,249.349014,-39.618518
+Power demand,Calendar and lead,14,40,257.150245,-42.573388
+Power demand,Calendar and lead,15,40,247.894707,-66.820225
+Power demand,Calendar and lead,16,40,221.672911,-79.750233
+Power demand,Calendar and lead,17,40,235.856296,-82.701778
+Power demand,Calendar and lead,18,40,241.167178,-87.258729
+Power demand,Calendar and lead,19,40,238.299539,-95.267789
+Power demand,Calendar and lead,20,40,219.330525,-97.258755
+Power demand,Calendar and lead,21,40,209.687404,-103.716778
+Power demand,Calendar and lead,22,40,204.797771,-105.506194
+Power demand,Calendar and lead,23,40,219.680781,-95.035400
+Power demand,Calendar and lead,24,40,211.206521,-104.426564
+Power demand,Demand lags and means,1,40,1436.498201,1261.730582
+Power demand,Demand lags and means,2,40,1408.772575,1291.124166
+Power demand,Demand lags and means,3,40,1392.225065,1257.697769
+Power demand,Demand lags and means,4,40,1415.253770,1273.770302
+Power demand,Demand lags and means,5,40,1417.655080,1293.622162
+Power demand,Demand lags and means,6,40,1428.756188,1296.267218
+Power demand,Demand lags and means,7,40,1444.360591,1319.672806
+Power demand,Demand lags and means,8,40,1448.238707,1270.150980
+Power demand,Demand lags and means,9,40,1413.576237,1250.415591
+Power demand,Demand lags and means,10,40,1407.181710,1250.123047
+Power demand,Demand lags and means,11,40,1358.887755,1226.030010
+Power demand,Demand lags and means,12,40,1311.685821,1219.605514
+Power demand,Demand lags and means,13,40,1327.852070,1221.651802
+Power demand,Demand lags and means,14,40,1319.231308,1208.140889
+Power demand,Demand lags and means,15,40,1291.470378,1191.738651
+Power demand,Demand lags and means,16,40,1247.226574,1137.866617
+Power demand,Demand lags and means,17,40,1264.736280,1173.052663
+Power demand,Demand lags and means,18,40,1238.076036,1155.421789
+Power demand,Demand lags and means,19,40,1232.354078,1135.681866
+Power demand,Demand lags and means,20,40,1278.308748,1137.300280
+Power demand,Demand lags and means,21,40,1249.078453,1144.751664
+Power demand,Demand lags and means,22,40,1241.478463,1130.560636
+Power demand,Demand lags and means,23,40,1247.755020,1154.282601
+Power demand,Demand lags and means,24,40,1289.027952,1119.432784
+Power demand,Weather,1,40,41.359773,22.009918
+Power demand,Weather,2,40,42.327987,22.843839
+Power demand,Weather,3,40,44.306294,24.298646
+Power demand,Weather,4,40,44.163543,24.074618
+Power demand,Weather,5,40,55.939183,36.433582
+Power demand,Weather,6,40,51.528597,32.496280
+Power demand,Weather,7,40,55.571242,35.239988
+Power demand,Weather,8,40,55.363233,34.388085
+Power demand,Weather,9,40,54.500355,35.571098
+Power demand,Weather,10,40,55.073996,36.889178
+Power demand,Weather,11,40,55.067146,37.553240
+Power demand,Weather,12,40,58.346573,39.965812
+Power demand,Weather,13,40,68.414695,50.118559
+Power demand,Weather,14,40,64.079431,44.290012
+Power demand,Weather,15,40,60.223684,44.259199
+Power demand,Weather,16,40,55.929764,36.869841
+Power demand,Weather,17,40,68.995432,47.478036
+Power demand,Weather,18,40,65.405118,40.918144
+Power demand,Weather,19,40,65.029079,39.960831
+Power demand,Weather,20,40,58.628728,32.505123
+Power demand,Weather,21,40,53.004522,27.823710
+Power demand,Weather,22,40,48.336126,23.176583
+Power demand,Weather,23,40,59.594521,35.585285
+Power demand,Weather,24,40,63.473479,38.770287
+demand_zone_1_mw,Calendar and lead,1,40,78.031122,12.564803
+demand_zone_1_mw,Calendar and lead,2,40,127.350047,39.717548
+demand_zone_1_mw,Calendar and lead,3,40,172.533697,14.875010
+demand_zone_1_mw,Calendar and lead,4,40,227.655577,3.645217
+demand_zone_1_mw,Calendar and lead,5,40,272.633531,30.001737
+demand_zone_1_mw,Calendar and lead,6,40,269.949134,39.939778
+demand_zone_1_mw,Calendar and lead,7,40,319.940259,25.459290
+demand_zone_1_mw,Calendar and lead,8,40,346.267926,20.320276
+demand_zone_1_mw,Calendar and lead,9,40,386.148053,35.369468
+demand_zone_1_mw,Calendar and lead,10,40,373.096411,4.888259
+demand_zone_1_mw,Calendar and lead,11,40,346.421778,-13.760989
+demand_zone_1_mw,Calendar and lead,12,40,364.799769,-13.216260
+demand_zone_1_mw,Calendar and lead,13,40,346.378074,-6.286694
+demand_zone_1_mw,Calendar and lead,14,40,336.825041,-0.204718
+demand_zone_1_mw,Calendar and lead,15,40,322.162059,-38.495238
+demand_zone_1_mw,Calendar and lead,16,40,337.841229,-26.155857
+demand_zone_1_mw,Calendar and lead,17,40,314.847765,-5.929640
+demand_zone_1_mw,Calendar and lead,18,40,278.566661,7.423059
+demand_zone_1_mw,Calendar and lead,19,40,247.257849,-30.160715
+demand_zone_1_mw,Calendar and lead,20,40,248.617137,-13.656736
+demand_zone_1_mw,Calendar and lead,21,40,203.675580,12.145391
+demand_zone_1_mw,Calendar and lead,22,40,233.254750,16.459099
+demand_zone_1_mw,Calendar and lead,23,40,227.686816,-22.294869
+demand_zone_1_mw,Calendar and lead,24,40,242.630335,-9.214060
+demand_zone_1_mw,Demand lags and means,1,40,591.242116,359.805405
+demand_zone_1_mw,Demand lags and means,2,40,591.301436,363.596414
+demand_zone_1_mw,Demand lags and means,3,40,571.919375,364.015073
+demand_zone_1_mw,Demand lags and means,4,40,555.736633,356.062258
+demand_zone_1_mw,Demand lags and means,5,40,536.303224,364.007644
+demand_zone_1_mw,Demand lags and means,6,40,540.636020,393.151147
+demand_zone_1_mw,Demand lags and means,7,40,531.414577,396.858877
+demand_zone_1_mw,Demand lags and means,8,40,502.719259,387.336095
+demand_zone_1_mw,Demand lags and means,9,40,491.442410,382.411169
+demand_zone_1_mw,Demand lags and means,10,40,494.816545,385.687425
+demand_zone_1_mw,Demand lags and means,11,40,483.930539,370.188278
+demand_zone_1_mw,Demand lags and means,12,40,476.614262,352.723952
+demand_zone_1_mw,Demand lags and means,13,40,468.294282,339.880512
+demand_zone_1_mw,Demand lags and means,14,40,469.598814,358.541625
+demand_zone_1_mw,Demand lags and means,15,40,476.970587,370.526828
+demand_zone_1_mw,Demand lags and means,16,40,470.837236,361.876099
+demand_zone_1_mw,Demand lags and means,17,40,482.587862,367.486347
+demand_zone_1_mw,Demand lags and means,18,40,499.343495,383.269333
+demand_zone_1_mw,Demand lags and means,19,40,514.333755,386.326309
+demand_zone_1_mw,Demand lags and means,20,40,507.577092,374.015405
+demand_zone_1_mw,Demand lags and means,21,40,520.751065,378.524340
+demand_zone_1_mw,Demand lags and means,22,40,535.019283,385.455976
+demand_zone_1_mw,Demand lags and means,23,40,531.308383,384.783505
+demand_zone_1_mw,Demand lags and means,24,40,522.999244,367.884480
+demand_zone_2_mw,Calendar and lead,1,40,105.400223,-20.287615
+demand_zone_2_mw,Calendar and lead,2,40,107.961566,-23.129318
+demand_zone_2_mw,Calendar and lead,3,40,111.228334,-27.193503
+demand_zone_2_mw,Calendar and lead,4,40,116.339902,-24.492629
+demand_zone_2_mw,Calendar and lead,5,40,112.365957,-16.862436
+demand_zone_2_mw,Calendar and lead,6,40,111.182678,-5.167296
+demand_zone_2_mw,Calendar and lead,7,40,114.031962,-9.488062
+demand_zone_2_mw,Calendar and lead,8,40,109.740768,-10.796456
+demand_zone_2_mw,Calendar and lead,9,40,104.599024,-7.827200
+demand_zone_2_mw,Calendar and lead,10,40,120.364894,-11.431329
+demand_zone_2_mw,Calendar and lead,11,40,115.368405,-17.728130
+demand_zone_2_mw,Calendar and lead,12,40,127.906833,-12.298660
+demand_zone_2_mw,Calendar and lead,13,40,133.237979,-9.815271
+demand_zone_2_mw,Calendar and lead,14,40,126.611595,-14.657529
+demand_zone_2_mw,Calendar and lead,15,40,127.998575,-21.710148
+demand_zone_2_mw,Calendar and lead,16,40,125.045014,-21.813617
+demand_zone_2_mw,Calendar and lead,17,40,119.791978,-28.412584
+demand_zone_2_mw,Calendar and lead,18,40,112.408041,-33.002357
+demand_zone_2_mw,Calendar and lead,19,40,112.659368,-36.483261
+demand_zone_2_mw,Calendar and lead,20,40,115.448319,-39.299511
+demand_zone_2_mw,Calendar and lead,21,40,113.771892,-37.518344
+demand_zone_2_mw,Calendar and lead,22,40,108.438921,-39.706547
+demand_zone_2_mw,Calendar and lead,23,40,96.462916,-32.170349
+demand_zone_2_mw,Calendar and lead,24,40,93.922065,-25.362410
+demand_zone_2_mw,Demand lags and means,1,40,436.829385,333.388610
+demand_zone_2_mw,Demand lags and means,2,40,430.933738,354.178305
+demand_zone_2_mw,Demand lags and means,3,40,425.367378,342.970776
+demand_zone_2_mw,Demand lags and means,4,40,430.434165,342.162925
+demand_zone_2_mw,Demand lags and means,5,40,433.117744,346.179390
+demand_zone_2_mw,Demand lags and means,6,40,444.109352,364.137934
+demand_zone_2_mw,Demand lags and means,7,40,445.579498,354.664491
+demand_zone_2_mw,Demand lags and means,8,40,459.033377,333.166276
+demand_zone_2_mw,Demand lags and means,9,40,442.812856,313.242432
+demand_zone_2_mw,Demand lags and means,10,40,433.107273,317.717805
+demand_zone_2_mw,Demand lags and means,11,40,415.843113,305.531934
+demand_zone_2_mw,Demand lags and means,12,40,417.659892,288.046216
+demand_zone_2_mw,Demand lags and means,13,40,417.319323,279.958053
+demand_zone_2_mw,Demand lags and means,14,40,413.394264,271.066934
+demand_zone_2_mw,Demand lags and means,15,40,405.821292,270.998201
+demand_zone_2_mw,Demand lags and means,16,40,411.243724,270.439199
+demand_zone_2_mw,Demand lags and means,17,40,389.649601,276.752520
+demand_zone_2_mw,Demand lags and means,18,40,374.796047,270.844793
+demand_zone_2_mw,Demand lags and means,19,40,350.712563,259.828892
+demand_zone_2_mw,Demand lags and means,20,40,362.930815,270.264605
+demand_zone_2_mw,Demand lags and means,21,40,373.087536,284.998383
+demand_zone_2_mw,Demand lags and means,22,40,393.001507,276.692306
+demand_zone_2_mw,Demand lags and means,23,40,382.471653,283.117394
+demand_zone_2_mw,Demand lags and means,24,40,402.047588,274.806084
+demand_zone_3_mw,Calendar and lead,1,40,152.702179,82.236948
+demand_zone_3_mw,Calendar and lead,2,40,158.365061,97.936570
+demand_zone_3_mw,Calendar and lead,3,40,161.865885,107.746449
+demand_zone_3_mw,Calendar and lead,4,40,148.184179,96.426657
+demand_zone_3_mw,Calendar and lead,5,40,143.641919,93.283817
+demand_zone_3_mw,Calendar and lead,6,40,139.704792,99.959355
+demand_zone_3_mw,Calendar and lead,7,40,159.699338,129.622395
+demand_zone_3_mw,Calendar and lead,8,40,180.144895,144.088897
+demand_zone_3_mw,Calendar and lead,9,40,186.039483,148.667409
+demand_zone_3_mw,Calendar and lead,10,40,160.609101,117.769657
+demand_zone_3_mw,Calendar and lead,11,40,175.626927,138.337433
+demand_zone_3_mw,Calendar and lead,12,40,164.278706,129.907358
+demand_zone_3_mw,Calendar and lead,13,40,174.389299,128.930286
+demand_zone_3_mw,Calendar and lead,14,40,175.235249,122.035739
+demand_zone_3_mw,Calendar and lead,15,40,169.021031,110.536612
+demand_zone_3_mw,Calendar and lead,16,40,181.628921,120.797201
+demand_zone_3_mw,Calendar and lead,17,40,179.674769,130.779473
+demand_zone_3_mw,Calendar and lead,18,40,175.953108,121.379132
+demand_zone_3_mw,Calendar and lead,19,40,174.768433,111.356409
+demand_zone_3_mw,Calendar and lead,20,40,159.325748,86.090177
+demand_zone_3_mw,Calendar and lead,21,40,157.560766,89.260216
+demand_zone_3_mw,Calendar and lead,22,40,142.678496,76.168748
+demand_zone_3_mw,Calendar and lead,23,40,145.098779,69.241808
+demand_zone_3_mw,Calendar and lead,24,40,118.369821,39.519029
+demand_zone_3_mw,Demand lags and means,1,40,258.439168,126.049676
+demand_zone_3_mw,Demand lags and means,2,40,239.116165,131.274722
+demand_zone_3_mw,Demand lags and means,3,40,234.755607,117.418456
+demand_zone_3_mw,Demand lags and means,4,40,257.772257,123.721717
+demand_zone_3_mw,Demand lags and means,5,40,268.455605,119.528284
+demand_zone_3_mw,Demand lags and means,6,40,292.379753,147.486932
+demand_zone_3_mw,Demand lags and means,7,40,276.907806,128.086202
+demand_zone_3_mw,Demand lags and means,8,40,275.157790,108.642072
+demand_zone_3_mw,Demand lags and means,9,40,272.616479,104.882445
+demand_zone_3_mw,Demand lags and means,10,40,286.585044,117.728606
+demand_zone_3_mw,Demand lags and means,11,40,271.369597,90.601959
+demand_zone_3_mw,Demand lags and means,12,40,289.648790,85.903769
+demand_zone_3_mw,Demand lags and means,13,40,278.079604,99.167436
+demand_zone_3_mw,Demand lags and means,14,40,286.153697,112.994444
+demand_zone_3_mw,Demand lags and means,15,40,271.047466,91.500358
+demand_zone_3_mw,Demand lags and means,16,40,275.025614,74.056107
+demand_zone_3_mw,Demand lags and means,17,40,247.203931,77.716690
+demand_zone_3_mw,Demand lags and means,18,40,229.892330,76.436466
+demand_zone_3_mw,Demand lags and means,19,40,208.226938,53.847255
+demand_zone_3_mw,Demand lags and means,20,40,204.951360,37.841918
+demand_zone_3_mw,Demand lags and means,21,40,213.208482,51.154291
+demand_zone_3_mw,Demand lags and means,22,40,220.460397,57.284290
+demand_zone_3_mw,Demand lags and means,23,40,219.442636,78.317597
+demand_zone_3_mw,Demand lags and means,24,40,241.099920,81.521320
+demand_zone_3_mw,Weather,1,40,19.004657,17.048902
+demand_zone_3_mw,Weather,2,40,20.284256,18.308133
+demand_zone_3_mw,Weather,3,40,20.284782,18.163986
+demand_zone_3_mw,Weather,4,40,20.528254,18.957180
+demand_zone_3_mw,Weather,5,40,22.272478,20.791728
+demand_zone_3_mw,Weather,6,40,22.664869,20.307610
+demand_zone_3_mw,Weather,7,40,24.322857,22.023069
+demand_zone_3_mw,Weather,8,40,24.186137,21.531374
+demand_zone_3_mw,Weather,9,40,22.687766,19.656131
+demand_zone_3_mw,Weather,10,40,21.983128,19.843505
+demand_zone_3_mw,Weather,11,40,25.563068,24.169061
+demand_zone_3_mw,Weather,12,40,24.826569,23.803713
+demand_zone_3_mw,Weather,13,40,25.453005,23.749769
+demand_zone_3_mw,Weather,14,40,25.001293,23.254615
+demand_zone_3_mw,Weather,15,40,23.585103,22.298627
+demand_zone_3_mw,Weather,16,40,24.857270,22.319172
+demand_zone_3_mw,Weather,17,40,25.932157,23.151474
+demand_zone_3_mw,Weather,18,40,26.175814,23.474223
+demand_zone_3_mw,Weather,19,40,25.566571,22.623348
+demand_zone_3_mw,Weather,20,40,25.095242,22.232233
+demand_zone_3_mw,Weather,21,40,25.465257,22.524377
+demand_zone_3_mw,Weather,22,40,23.472804,20.976761
+demand_zone_3_mw,Weather,23,40,24.874208,22.573290
+demand_zone_3_mw,Weather,24,40,22.651428,20.362858

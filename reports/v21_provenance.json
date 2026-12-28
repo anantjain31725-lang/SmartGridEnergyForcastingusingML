@@ -1,0 +1,16 @@
+{
+  "reference": "https://huggingface.co/spaces/agrimjain015/powercast/resolve/b91eaee79b1bc2fe2b7ef61ba9d37415a068c9d4/outputs/csv%20files/test_predictions.csv",
+  "reference_sha256": "ed67f13ebced8bd624c7ba22a111dd8929e52e4d0f5b50b2a9c1cdf061a1b3b2",
+  "reference_records": 3000,
+  "matched_timestamps": 3000,
+  "matched_total_values": 3000,
+  "first_match": "2024-12-01 07:25:00",
+  "last_match": "2024-12-12 00:30:00",
+  "max_abs_difference": 0.0,
+  "zone_readings_rounding_to_two_decimals": [
+    0,
+    0,
+    0
+  ],
+  "note": "Public research-export linkage for Total only; original collector, timezone, physical units and zone provenance remain unverified."
+}

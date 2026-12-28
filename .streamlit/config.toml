@@ -1,7 +1,11 @@
 [theme]
 base = "dark"
-primaryColor = "#3B82F6"
-backgroundColor = "#0B0F17"
-secondaryBackgroundColor = "#131A26"
-textColor = "#F1F5F9"
+primaryColor = "#52D5E8"
+backgroundColor = "#09121F"
+secondaryBackgroundColor = "#111C2B"
+textColor = "#EAF1F9"
 font = "sans serif"
+
+[server]
+maxUploadSize = 5
+maxMessageSize = 24

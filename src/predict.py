@@ -137,7 +137,9 @@ def parse_forecast_date(date_text: str) -> pd.Timestamp:
         raise ValueError("Enter a valid forecast date in YYYY-MM-DD format.") from exc
 
 
-def get_latest_lags(target_col: str, history_df: pd.DataFrame | None = None) -> dict[str, float]:
+def get_latest_lags(target_col: str, history_df: pd.DataFrame | None = None,
+                    forecast_time: pd.Timestamp | None = None) -> dict[str, float]:
+    """Build aligned legacy five-minute lags from the available reference block."""
     if history_df is None:
         history_df = load_recent_history(500)
 
@@ -150,20 +152,20 @@ def get_latest_lags(target_col: str, history_df: pd.DataFrame | None = None) -> 
     lag_288_col = f"{prefix}_lag_288"
     rolling_col = f"{prefix}_rolling_mean_1h"
 
-    latest = history_df.iloc[-1]
-
-    if lag_1_col in history_df.columns:
-        return {
-            lag_1_col: float(latest[lag_1_col]),
-            lag_12_col: float(latest[lag_12_col]),
-            lag_288_col: float(latest[lag_288_col]),
-            rolling_col: float(latest[rolling_col]),
-        }
-
-    series = history_df[target_col].dropna().values
-    if len(series) < 288:
-        raise ValueError(f"At least 288 historical records required for {target_col}; only {len(series)} available.")
-
+    index = pd.DatetimeIndex(pd.to_datetime(history_df["datetime"]))
+    if index.has_duplicates:
+        raise ValueError("Legacy lag history contains duplicate timestamps.")
+    history = pd.Series(pd.to_numeric(history_df[target_col], errors="coerce").to_numpy(), index=index)
+    closed = min(index.max(), forecast_time - pd.Timedelta(minutes=5)) if forecast_time is not None else index.max()
+    eligible = history.loc[:closed].sort_index()
+    if eligible.empty:
+        raise ValueError("No legacy demand observations precede the requested timestamp.")
+    grid = eligible.asfreq("5min")
+    valid = grid.notna() & grid.shift(287).notna() & grid.rolling(12).count().eq(12)
+    if not valid.any():
+        raise ValueError("No complete aligned five-minute reference block is available.")
+    reference = valid[valid].index[-1]
+    series = grid.loc[:reference].tail(288).to_numpy()
     return {
         lag_1_col: float(series[-1]),
         lag_12_col: float(series[-12]),
@@ -181,6 +183,8 @@ def predict_demand(
 ) -> dict[str, Any]:
     cleaned_weather = validate_weather(weather_inputs)
     ts = pd.Timestamp(forecast_datetime)
+    if pd.isna(ts) or ts.tzinfo or ts != ts.floor("5min"):
+        raise ValueError("Use a five-minute timestamp on the historical dataset clock.")
 
     target_key = TARGET_KEY_MAP.get(target.strip().lower(), target)
     artifact = load_model_artifact()
@@ -219,7 +223,9 @@ def predict_demand(
     if custom_lags:
         lag_features = dict(custom_lags)
     else:
-        lag_features = get_latest_lags(target_key)
+        lag_features = get_latest_lags(target_key, forecast_time=ts)
+    if not all(np.isfinite(value) for value in lag_features.values()):
+        raise ValueError("The legacy scenario has missing or invalid aligned demand lags.")
 
     row = {**cleaned_weather, **calendar_features, **lag_features}
     feature_order = target_info["features"]
@@ -246,6 +252,8 @@ def predict_demand(
         "delta_mw": round(delta_mw, 2),
         "weather_inputs": cleaned_weather,
         "lag_inputs": lag_features,
+        "mode": "legacy_weather_scenario",
+        "demand_units_verified": False,
     }
 
 

@@ -1,0 +1,41 @@
+target,model,seconds,fit_rows
+demand_zone_1_mw,ridge_recursive,0.0281,15581
+demand_zone_1_mw,hgb_recursive,0.6803,15581
+demand_zone_1_mw,random_forest_recursive,2.0304,15581
+demand_zone_1_mw,xgboost_recursive,0.3200,15581
+demand_zone_1_mw,hgb_recursive_weather,0.7922,15581
+demand_zone_1_mw,ridge_direct,0.0702,71949
+demand_zone_1_mw,hgb_direct,1.2454,71949
+demand_zone_1_mw,random_forest_direct,10.6366,71949
+demand_zone_1_mw,xgboost_direct,0.7628,71949
+demand_zone_1_mw,hgb_direct_weather,1.4528,71949
+demand_zone_2_mw,ridge_recursive,0.0174,15581
+demand_zone_2_mw,hgb_recursive,0.6952,15581
+demand_zone_2_mw,random_forest_recursive,2.0786,15581
+demand_zone_2_mw,xgboost_recursive,0.3291,15581
+demand_zone_2_mw,hgb_recursive_weather,0.8066,15581
+demand_zone_2_mw,ridge_direct,0.0665,71949
+demand_zone_2_mw,hgb_direct,1.2275,71949
+demand_zone_2_mw,random_forest_direct,10.2416,71949
+demand_zone_2_mw,xgboost_direct,0.7893,71949
+demand_zone_2_mw,hgb_direct_weather,1.5169,71949
+demand_zone_3_mw,ridge_recursive,0.0178,15581
+demand_zone_3_mw,hgb_recursive,0.6622,15581
+demand_zone_3_mw,random_forest_recursive,2.1497,15581
+demand_zone_3_mw,xgboost_recursive,0.3174,15581
+demand_zone_3_mw,hgb_recursive_weather,0.7543,15581
+demand_zone_3_mw,ridge_direct,0.0699,71949
+demand_zone_3_mw,hgb_direct,1.2405,71949
+demand_zone_3_mw,random_forest_direct,10.6154,71949
+demand_zone_3_mw,xgboost_direct,0.7905,71949
+demand_zone_3_mw,hgb_direct_weather,1.4965,71949
+Power demand,ridge_recursive,0.0177,15581
+Power demand,hgb_recursive,0.7079,15581
+Power demand,random_forest_recursive,2.0514,15581
+Power demand,xgboost_recursive,0.3341,15581
+Power demand,hgb_recursive_weather,0.7945,15581
+Power demand,ridge_direct,0.0707,71949
+Power demand,hgb_direct,1.2732,71949
+Power demand,random_forest_direct,10.0511,71949
+Power demand,xgboost_direct,0.8002,71949
+Power demand,hgb_direct_weather,1.4334,71949

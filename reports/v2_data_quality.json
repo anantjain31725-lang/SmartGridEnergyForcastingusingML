@@ -1,0 +1,27 @@
+{
+  "raw_rows": 393152,
+  "raw_sha256": "dfc350ec5671135d3a9adb9838f63e1779c9ff92c961338619ee576d221ffa5b",
+  "raw_start": "2021-01-02 00:30:00",
+  "raw_end": "2024-12-12 00:30:00",
+  "hourly_rows": 34561,
+  "hourly_start": "2021-01-02 01:00:00",
+  "hourly_end": "2024-12-12 01:00:00",
+  "empty_hours": 1511,
+  "incomplete_hours": 2652,
+  "missing_by_field": {
+    "SourceReadings": 0,
+    "Power demand": 2652,
+    "temp": 2652,
+    "dwpt": 2652,
+    "rhum": 2652,
+    "wdir": 2734,
+    "wspd": 2652,
+    "pres": 2652,
+    "demand_zone_1_mw": 2652,
+    "demand_zone_2_mw": 2652,
+    "demand_zone_3_mw": 2652
+  },
+  "mean_absolute_zone_discrepancy": 434.64953541136947,
+  "mean_total_minus_zone_sum": -119.6894708020288,
+  "zone_discrepancy_hours": 31909
+}

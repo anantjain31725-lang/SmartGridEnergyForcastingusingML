@@ -1,0 +1,220 @@
+{
+  "folds": [
+    {
+      "fold": 1,
+      "fit_end": "2022-12-23 01:00:00",
+      "selection_end": "2023-04-10 01:00:00",
+      "calibration_end": "2023-08-10 10:00:00",
+      "test_end": "2024-01-15 19:00:00"
+    },
+    {
+      "fold": 2,
+      "fit_end": "2023-05-30 10:00:00",
+      "selection_end": "2023-09-15 10:00:00",
+      "calibration_end": "2024-01-15 19:00:00",
+      "test_end": "2024-06-22 05:00:00"
+    },
+    {
+      "fold": 3,
+      "fit_end": "2023-11-04 20:00:00",
+      "selection_end": "2024-02-20 20:00:00",
+      "calibration_end": "2024-06-22 05:00:00",
+      "test_end": "2024-12-12 01:00:00"
+    }
+  ],
+  "decisions": [
+    {
+      "fold": 1,
+      "target": "demand_zone_1_mw",
+      "v2_recipe": "hgb_direct_weather",
+      "v21": "lead_specific",
+      "fixed_fit": "hgb_direct_weather",
+      "interval": "seasonal",
+      "percentile_90_fit": 2389.25712,
+      "interval_inner_scores": {
+        "symmetric": 3628.6965691656414,
+        "asymmetric": 3597.864176020035,
+        "rolling": 3486.671335381252,
+        "seasonal": 3461.9197571221885,
+        "adaptive": 3480.771295146709
+      }
+    },
+    {
+      "fold": 2,
+      "target": "demand_zone_1_mw",
+      "v2_recipe": "hgb_recursive",
+      "v21": "lead_specific",
+      "fixed_fit": "hgb_recursive",
+      "interval": "rolling",
+      "percentile_90_fit": 2352.73213,
+      "interval_inner_scores": {
+        "symmetric": 3135.576454428211,
+        "asymmetric": 3173.260621919765,
+        "rolling": 3127.6440869323587,
+        "seasonal": 3127.6440869323587,
+        "adaptive": 3145.2035766675194
+      }
+    },
+    {
+      "fold": 3,
+      "target": "demand_zone_1_mw",
+      "v2_recipe": "hgb_direct",
+      "v21": "lead_specific",
+      "fixed_fit": "hgb_direct",
+      "interval": "adaptive",
+      "percentile_90_fit": 2438.0767,
+      "interval_inner_scores": {
+        "symmetric": 4407.855491096752,
+        "asymmetric": 4359.781644294858,
+        "rolling": 4270.51242524524,
+        "seasonal": 4256.890167565223,
+        "adaptive": 4222.7166643842675
+      }
+    },
+    {
+      "fold": 1,
+      "target": "demand_zone_2_mw",
+      "v2_recipe": "hgb_direct_weather",
+      "v21": "lead_specific",
+      "fixed_fit": "hgb_direct_weather",
+      "interval": "seasonal",
+      "percentile_90_fit": 1993.30318,
+      "interval_inner_scores": {
+        "symmetric": 3036.8402983154147,
+        "asymmetric": 3077.1258137237555,
+        "rolling": 3001.443247922232,
+        "seasonal": 2994.514040805515,
+        "adaptive": 3007.1578300844717
+      }
+    },
+    {
+      "fold": 2,
+      "target": "demand_zone_2_mw",
+      "v2_recipe": "hgb_recursive",
+      "v21": "lead_specific",
+      "fixed_fit": "hgb_direct",
+      "interval": "rolling",
+      "percentile_90_fit": 1975.7628299999997,
+      "interval_inner_scores": {
+        "symmetric": 3029.556335043516,
+        "asymmetric": 3050.0645176179255,
+        "rolling": 2979.06442700845,
+        "seasonal": 2979.06442700845,
+        "adaptive": 2982.107520066521
+      }
+    },
+    {
+      "fold": 3,
+      "target": "demand_zone_2_mw",
+      "v2_recipe": "hgb_direct",
+      "v21": "lead_specific",
+      "fixed_fit": "hgb_direct",
+      "interval": "asymmetric",
+      "percentile_90_fit": 2050.1287,
+      "interval_inner_scores": {
+        "symmetric": 3570.674676706096,
+        "asymmetric": 3402.469189182246,
+        "rolling": 3472.348701183838,
+        "seasonal": 3473.586692151983,
+        "adaptive": 3434.8231787175896
+      }
+    },
+    {
+      "fold": 1,
+      "target": "demand_zone_3_mw",
+      "v2_recipe": "hgb_direct",
+      "v21": "lead_specific",
+      "fixed_fit": "hgb_direct",
+      "interval": "rolling",
+      "percentile_90_fit": 1515.75989,
+      "interval_inner_scores": {
+        "symmetric": 2352.188871206753,
+        "asymmetric": 2428.236711668589,
+        "rolling": 2333.988786823792,
+        "seasonal": 2349.0296347782432,
+        "adaptive": 2376.5459659250373
+      }
+    },
+    {
+      "fold": 2,
+      "target": "demand_zone_3_mw",
+      "v2_recipe": "hgb_direct",
+      "v21": "lead_specific",
+      "fixed_fit": "hgb_direct",
+      "interval": "rolling",
+      "percentile_90_fit": 1505.23948,
+      "interval_inner_scores": {
+        "symmetric": 2137.2725478914795,
+        "asymmetric": 2147.346070611812,
+        "rolling": 2075.6596624535546,
+        "seasonal": 2075.6596624535546,
+        "adaptive": 2078.495446068124
+      }
+    },
+    {
+      "fold": 3,
+      "target": "demand_zone_3_mw",
+      "v2_recipe": "hgb_direct_weather",
+      "v21": "lead_specific",
+      "fixed_fit": "hgb_direct",
+      "interval": "seasonal",
+      "percentile_90_fit": 1561.4648,
+      "interval_inner_scores": {
+        "symmetric": 2727.3832574827375,
+        "asymmetric": 2691.6297955078708,
+        "rolling": 2682.0773844071214,
+        "seasonal": 2667.8097288007248,
+        "adaptive": 2678.370329021885
+      }
+    },
+    {
+      "fold": 1,
+      "target": "Power demand",
+      "v2_recipe": "hgb_direct_weather",
+      "v21": "lead_specific",
+      "fixed_fit": "hgb_direct_weather",
+      "interval": "rolling",
+      "percentile_90_fit": 5365.406919999999,
+      "interval_inner_scores": {
+        "symmetric": 8481.53150428339,
+        "asymmetric": 8825.50367422024,
+        "rolling": 8447.091163662333,
+        "seasonal": 8511.830256025904,
+        "adaptive": 8604.056075766208
+      }
+    },
+    {
+      "fold": 2,
+      "target": "Power demand",
+      "v2_recipe": "hgb_direct",
+      "v21": "lead_specific",
+      "fixed_fit": "hgb_direct_weather",
+      "interval": "adaptive",
+      "percentile_90_fit": 5321.07601,
+      "interval_inner_scores": {
+        "symmetric": 8727.439266164616,
+        "asymmetric": 8765.45188179972,
+        "rolling": 8426.72958168615,
+        "seasonal": 8426.72958168615,
+        "adaptive": 8372.461398266065
+      }
+    },
+    {
+      "fold": 3,
+      "target": "Power demand",
+      "v2_recipe": "hgb_direct",
+      "v21": "lead_specific",
+      "fixed_fit": "hgb_direct",
+      "interval": "asymmetric",
+      "percentile_90_fit": 5511.495,
+      "interval_inner_scores": {
+        "symmetric": 10844.490332564426,
+        "asymmetric": 9993.400430914633,
+        "rolling": 10448.760069154003,
+        "seasonal": 10401.430708056803,
+        "adaptive": 10158.84896008651
+      }
+    }
+  ],
+  "elapsed_seconds": 391.49
+}
