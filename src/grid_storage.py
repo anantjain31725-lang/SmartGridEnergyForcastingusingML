@@ -3,7 +3,8 @@ from contextlib import contextmanager
 import json
 from pathlib import Path
 import sqlite3
-from uuid import uuid4
+from uuid import NAMESPACE_URL, uuid5
+from threading import Lock
 
 import numpy as np
 import pandas as pd
@@ -40,6 +41,7 @@ CREATE TABLE IF NOT EXISTS forecast_points (
 );
 CREATE INDEX IF NOT EXISTS forecast_matches ON forecast_points(timestamp, target);
 """
+_INIT_LOCK = Lock()
 
 
 def _utc_key(stamp: pd.Timestamp) -> str:
@@ -55,9 +57,10 @@ class GridStore:
         self.readonly = readonly
         if not readonly:
             self.path.parent.mkdir(parents=True, exist_ok=True)
-            with self.connection(write=True) as connection:
-                connection.execute("PRAGMA journal_mode=WAL")
-                connection.executescript(SCHEMA)
+            with _INIT_LOCK, self.connection(write=True) as connection:
+                if not connection.execute("SELECT 1 FROM sqlite_master WHERE name='forecast_points'").fetchone():
+                    connection.execute("PRAGMA journal_mode=WAL")
+                    connection.executescript(SCHEMA)
 
     @contextmanager
     def connection(self, *, write: bool = False):
@@ -104,7 +107,8 @@ class GridStore:
             connection.executemany(f"INSERT INTO actuals VALUES (?, ?, ?, ?, ?, ?, ?) {policy}", records)
             return connection.total_changes - before
 
-    def actuals(self, *, source: str | None = None, since: pd.Timestamp | None = None) -> pd.DataFrame:
+    def actuals(self, *, source: str | None = None, since: pd.Timestamp | None = None,
+                as_of: pd.Timestamp | None = None) -> pd.DataFrame:
         """Read observations newest first, scoped to a source for live initialization."""
         query = 'SELECT timestamp AS Datetime, zone1 AS demand_zone_1_mw, zone2 AS demand_zone_2_mw, zone3 AS demand_zone_3_mw, total AS "Power demand", source, recorded_at FROM actuals'
         conditions, params = [], []
@@ -114,6 +118,9 @@ class GridStore:
         if since is not None:
             conditions.append("timestamp >= ?")
             params.append(_utc_key(since))
+        if as_of is not None:
+            conditions.append("timestamp <= ? AND recorded_at <= ?")
+            params.extend((_utc_key(as_of), _utc_key(as_of)))
         if conditions:
             query += " WHERE " + " AND ".join(conditions)
         with self.connection() as connection:
@@ -123,8 +130,9 @@ class GridStore:
 
     def record(self, run: Forecast) -> str:
         """Archive a forecast and its issued points in one transaction."""
-        run_id = uuid4().hex
         meta = run.metadata
+        metadata = json.dumps(meta, allow_nan=False, sort_keys=True)
+        run_id = uuid5(NAMESPACE_URL, f"{metadata}\n{run.points.to_csv()}").hex
         rows = []
         for stamp, row in run.points.iterrows():
             key = _utc_key(stamp) if stamp.tzinfo else stamp.isoformat()
@@ -138,10 +146,11 @@ class GridStore:
         if not rows:
             raise ValueError("The forecast contains no valid points to store.")
         with self.connection(write=True) as connection:
-            connection.execute("INSERT INTO forecast_runs VALUES (?, ?, ?, ?, ?)",
-                               (run_id, _utc_key(pd.Timestamp(meta["generated_at"])), meta["mode"],
-                                meta["model_version"], json.dumps(meta, allow_nan=False)))
-            connection.executemany("INSERT INTO forecast_points VALUES (?, ?, ?, ?, ?, ?, ?)", rows)
+            inserted = connection.execute("INSERT INTO forecast_runs VALUES (?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING",
+                                          (run_id, _utc_key(pd.Timestamp(meta["generated_at"])), meta["mode"],
+                                           meta["model_version"], metadata))
+            if inserted.rowcount:
+                connection.executemany("INSERT INTO forecast_points VALUES (?, ?, ?, ?, ?, ?, ?)", rows)
         return run_id
 
     def runs(self) -> pd.DataFrame:

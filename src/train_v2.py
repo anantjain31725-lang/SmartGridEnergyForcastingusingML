@@ -224,6 +224,8 @@ def run(data_path: Path = HOURLY_PATH) -> dict:
 
     ARTIFACT_PATH.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(artifact, ARTIFACT_PATH, compress=3)
+    checksum = hashlib.sha256(ARTIFACT_PATH.read_bytes()).hexdigest()
+    ARTIFACT_PATH.with_suffix(".sha256").write_text(checksum + "\n", encoding="ascii")
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
     metric_table = pd.DataFrame(metrics)
     metric_table.to_csv(REPORT_DIR / "v2_metrics.csv", index=False, float_format="%.5f")

@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import hashlib
+import hmac
 import logging
 import math
 from pathlib import Path
@@ -22,7 +24,9 @@ from .grid_features import (
     BASELINES, HORIZON, LOOKBACK, PROFILE_YEAR_HOURS, baseline, predict_paths, seasonal_profile, weather_at,
 )
 from .grid_reliability import prediction_bounds
-from .grid_weather import fetch_weather
+from .grid_interval_bank import BANK, historical_offsets, load_interval_bank
+from .grid_profiles import estimate_profiles, estimation_method
+from .grid_weather import cached_weather as fetch_weather
 
 ARTIFACT_PATH = ROOT / "models/grid_v2.joblib"
 SCHEMA = 2
@@ -39,10 +43,18 @@ class Forecast:
 
 def load_bundle(path: Path = ARTIFACT_PATH) -> dict:
     """Load a trusted shipped bundle and require its supported serialization versions."""
-    bundle = joblib.load(path)
+    expected = path.with_suffix(".sha256").read_text(encoding="ascii").strip()
+    with path.open("rb") as handle:
+        digest = hashlib.file_digest(handle, "sha256").hexdigest()
+        if not hmac.compare_digest(digest, expected):
+            raise ValueError("The trusted model file failed its SHA-256 integrity check.")
+        handle.seek(0)
+        bundle = joblib.load(handle)
     if (bundle.get("schema") != SCHEMA or set(bundle.get("targets", {})) != set(TARGETS)
             or bundle.get("sklearn") != sklearn.__version__ or bundle.get("xgboost") != xgboost.__version__):
         raise ValueError("Model bundle is incompatible with the installed dependencies. Install requirements.txt.")
+    if path == ARTIFACT_PATH and BANK.is_file():
+        bundle["interval_bank"] = load_interval_bank()
     return bundle
 
 
@@ -97,10 +109,17 @@ def forecast(
             warnings.append("Live mode needs a verified grid configuration and admitted demand observations.")
         else:
             cutoff = latest_hour(now, grid.timezone)
-            history = normalize_hourly(observed, timezone=grid.timezone).loc[:cutoff]
-            final = history.reindex([cutoff]).loc[:, list(TARGETS)]
-            quality_missing = int(history.loc[:, list(TARGETS)].tail(168).isna().any(axis=1).sum())
-            if not np.isfinite(final.to_numpy()).all():
+            try:
+                history = normalize_hourly(observed, timezone=grid.timezone).loc[:cutoff]
+            except ValueError as exc:
+                history = pd.DataFrame(columns=TARGETS, index=pd.DatetimeIndex([], tz="UTC"))
+                warnings.append(f"Verified demand failed timestamp or input validation. {exc}")
+            final = history.reindex([cutoff]).loc[:, list(TARGETS)].to_numpy(dtype=float)
+            if (now - cutoff).total_seconds() / 60 > grid.max_demand_age_minutes:
+                mode = "estimated"
+                fallback = True
+                warnings.append("The latest closed demand hour exceeds the configured freshness limit.")
+            elif not np.isfinite(final).all():
                 mode = "estimated"
                 fallback = True
                 last = history.dropna(subset=list(TARGETS)).last_valid_index()
@@ -142,17 +161,22 @@ def forecast(
         year = PROFILE_YEAR_HOURS * HOUR
         periods = max(1, math.ceil((profile_clock - archive.index.max()) / year))
         profile_anchor = profile_clock - periods * year
-        history = archive.loc[:profile_anchor]
+        available = archive.loc[:profile_clock]
+        latest = available.dropna(subset=list(TARGETS)).last_valid_index()
+        if latest is None:
+            raise ValueError("The historical archive has no complete demand hours.")
+        profile = estimation_method(float((profile_clock - latest) / (24 * HOUR)))
+        history = available.loc[:profile_anchor] if profile == "seasonal_median" else available
         demand_stamp = history.dropna(subset=list(TARGETS)).last_valid_index()
         if demand_stamp is None:
             raise ValueError("The historical archive has no complete demand hours.")
-        warnings.append(f"Estimated demand uses a weekday/hour profile anchored {52 * periods} weeks earlier.")
+        warnings.append(f"Estimated demand uses the {profile.replace('_', ' ')} profile on archived weekday/hour patterns.")
         if grid is None:
             warnings.append("Archive geography and timezone are unverified. UTC hour and weekday are used as profile keys.")
     else:
         demand_stamp = cutoff
 
-    reference = profile_anchor if mode == "estimated" else cutoff
+    reference = demand_stamp if mode == "estimated" else cutoff
     upcoming = pd.date_range(cutoff + HOUR, periods=HORIZON, freq="h", name=TIME)
     window = pd.date_range(reference - (LOOKBACK - 1) * HOUR, reference, freq="h")
     aligned = history.reindex(window)
@@ -160,7 +184,7 @@ def forecast(
     if quality_missing:
         warnings.append(f"{quality_missing} of the 168 recent hours in the demand quality window have missing readings.")
     records = pd.DataFrame(index=upcoming)
-    methods = {}
+    methods, interval_methods = {}, {}
     uncertainty = []
     calendar_origin = cutoff.tz_convert(grid.timezone) if mode == "live" and grid else cutoff
     for target in TARGETS:
@@ -179,8 +203,10 @@ def forecast(
         if mode == "estimated":
             local = upcoming.tz_convert(grid.timezone).tz_localize(None) if grid else upcoming.tz_localize(None)
             offsets = np.asarray((local - profile_clock) / HOUR, dtype=int)
-            choice = "weekly_profile"
-            point = seasonal_profile(values, offsets)[0]
+            choice = profile
+            origin_position = np.array([int((profile_clock - archive.index[0]) / HOUR)])
+            cutoff_position = np.array([archive.index.get_loc(latest)])
+            point = estimate_profiles(archive[target].to_numpy(dtype=float), origin_position, cutoff_position, offsets)[choice][0]
         else:
             choice = spec[mode]
             wx = None if wx_frame.empty else wx_frame.iloc[:1].loc[:, list(WEATHER)].to_numpy()
@@ -213,8 +239,16 @@ def forecast(
         methods[target] = choice
         records[target] = point
         radii = spec["radii"].get(choice, {}).get(coverage)
-        if mode == "historical" and cutoff >= bundle["calibrated_at"] and radii is not None:
+        bank = bundle.get("interval_bank")
+        offsets = historical_offsets(bank, bundle["version"], target, cutoff, coverage) if (
+            mode == "historical" and choice == spec["historical"] and bank is not None
+        ) else None
+        if offsets is not None:
+            lower, upper = np.maximum(0, point + offsets[0]), np.maximum(0, point + offsets[1])
+            interval_methods[target] = str(bank["methods"][TARGETS.index(target)])
+        elif mode == "historical" and cutoff >= bundle["calibrated_at"] and radii is not None:
             lower, upper = prediction_bounds(point, radii)
+            interval_methods[target] = "symmetric"
         else:
             lower = upper = np.full(24, np.nan)
         uncertainty.append(bool(np.isfinite(lower).all()))
@@ -241,12 +275,15 @@ def forecast(
             if mode == "estimated" else "forecast generation time"
         ), "mode": mode, "requested_mode": requested, "weather_source": weather_source,
         "model_version": bundle["version"], "horizon_hours": HORIZON, "methods": methods,
+        "interval_methods": interval_methods, "validation_version": "2.1",
         "warnings": warnings, "fallback": fallback, "uncertainty": available, "coverage_level": coverage,
         "missing_recent_hours": quality_missing, "timezone": (
             grid.timezone if grid and mode != "historical" else "archive clock" if mode == "historical" else "UTC"
         ),
         "verified_source": grid.provenance if grid and mode == "live" else None,
-        "profile_anchor": profile_anchor.isoformat() if mode == "estimated" else None,
+        "profile_anchor": profile_anchor.isoformat() if mode == "estimated" and profile == "seasonal_median" else None,
+        "weather_retrieved_at": wx_frame.attrs.get("retrieved_at"),
+        "max_live_demand_age_minutes": grid.max_demand_age_minutes if grid else None,
     }
     LOGGER.info("forecast mode=%s origin=%s fallback=%s uncertainty=%s", mode, cutoff, fallback, available)
     return Forecast(records, metadata)

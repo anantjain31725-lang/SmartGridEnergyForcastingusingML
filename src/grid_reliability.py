@@ -59,8 +59,16 @@ def monitoring_summary(pairs: pd.DataFrame) -> pd.DataFrame:
         row["interval_samples"] = len(covered)
         row["coverage_pct"] = 100 * covered.mean() if len(covered) else np.nan
         if len(actual) >= 96:
-            errors = np.abs(predicted - actual)
-            previous, recent = errors[-96:-48].mean(), errors[-48:].mean()
-            row.update(previous_mae=previous, recent_mae=recent, drift_alert=bool(recent > 1.5 * previous))
+            tail = group.tail(96).copy()
+            tail["bucket"] = (tail["lead"] - 1) // 6
+            tail["abs_error"] = (tail["point"] - tail["actual"]).abs()
+            before = tail.iloc[:48].groupby("bucket")["abs_error"].agg(["mean", "size"])
+            after = tail.iloc[48:].groupby("bucket")["abs_error"].agg(["mean", "size"])
+            matched = before.join(after, lsuffix="_past", rsuffix="_now")
+            matched = matched[(matched["size_past"] >= 6) & (matched["size_now"] >= 6)]
+            if not matched.empty:
+                previous, recent = matched["mean_past"].mean(), matched["mean_now"].mean()
+                row.update(previous_mae=previous, recent_mae=recent, comparable_lead_buckets=len(matched),
+                           drift_alert=bool(recent > 1.5 * previous))
         rows.append(row)
     return pd.DataFrame(rows)

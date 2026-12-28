@@ -30,6 +30,9 @@ def validate_hour(value: object, *, utc: bool) -> pd.Timestamp:
 def normalize_hourly(frame: pd.DataFrame, *, timezone: str | None = None) -> pd.DataFrame:
     """Validate timestamps, preserve gaps and mark invalid readings as missing."""
     result = frame.copy()
+    missing = set(TARGETS) - set(result.columns)
+    if missing:
+        raise ValueError(f"Missing demand columns: {sorted(missing)}")
     stamps = result.pop(TIME) if TIME in result else result.index
     if timezone:
         stamps = [pd.Timestamp(value) for value in stamps]
@@ -39,6 +42,8 @@ def normalize_hourly(frame: pd.DataFrame, *, timezone: str | None = None) -> pd.
     index = pd.DatetimeIndex([validate_hour(value, utc=timezone is not None) for value in stamps], name=TIME)
     if index.has_duplicates:
         raise ValueError("Duplicate hourly timestamps are ambiguous.")
+    if len(index) and ((index - index[0]) % HOUR != pd.Timedelta(0)).any():
+        raise ValueError("Hourly timestamps change phase in UTC. Use a verified fixed-phase hourly feed.")
     result.index = index
     result = result.sort_index()
     if not result.empty:
