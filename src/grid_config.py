@@ -14,6 +14,7 @@ class LiveGrid:
     latitude: float
     longitude: float
     provenance: str
+    weather_features: bool = False
 
     def __post_init__(self) -> None:
         ZoneInfo(self.timezone)
@@ -32,7 +33,8 @@ def live_configuration() -> LiveGrid | None:
         return None
     try:
         return LiveGrid(os.environ["SMARTGRID_TIMEZONE"], float(os.environ["SMARTGRID_LATITUDE"]),
-                        float(os.environ["SMARTGRID_LONGITUDE"]), source)
+                        float(os.environ["SMARTGRID_LONGITUDE"]), source,
+                        os.getenv("SMARTGRID_ENABLE_WEATHER_FEATURES", "0") == "1")
     except (KeyError, ValueError) as exc:
         raise ValueError("Live mode requires a valid timezone, latitude and longitude.") from exc
 

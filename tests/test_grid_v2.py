@@ -52,6 +52,13 @@ def test_lag_alignment_recursive_and_direct():
     assert x[0, 11] == 5
     np.testing.assert_equal(predict_paths(LastValuePlusOne(), "recursive", history, origin)[0], np.arange(168, 192))
     np.testing.assert_equal(predict_paths(LastValuePlusOne(), "direct", history, origin)[0], np.repeat(168, 24))
+    class FirstWeatherField:
+        def predict(self, features):
+            return features[:, -6]
+
+    varying = np.repeat(np.arange(24)[None, :, None], 6, axis=2)
+    np.testing.assert_equal(predict_paths(FirstWeatherField(), "direct", history, origin, varying)[0], np.arange(24))
+    np.testing.assert_equal(predict_paths(FirstWeatherField(), "recursive", history, origin, varying)[0], np.arange(24))
     profile = seasonal_profile(np.arange(1344, dtype=float)[None, :], np.array([1, 24, 169]))
     assert profile[0, 1] - profile[0, 0] == 23
     assert profile[0, 0] == profile[0, 2]
@@ -109,6 +116,9 @@ def test_live_stale_estimated_and_weather_failure(archived, monkeypatch):
     assert live.metadata["mode"] == "live"
     assert live.points.index[0] == stamps[-1] + HOUR
     assert live.metadata["uncertainty"] == "unavailable"
+    experimental = forecast(archive, bundle, now=now, mode="live", observed=observed,
+                            grid=LiveGrid(grid.timezone, grid.latitude, grid.longitude, grid.provenance, True))
+    assert experimental.metadata["methods"][TARGETS[-1]].endswith("_weather")
     stale = forecast(archive, bundle, now=now, mode="live", grid=grid, observed=observed.iloc[:-1])
     assert stale.metadata["mode"] == "estimated" and stale.metadata["fallback"]
     assert "No complete verified readings" in stale.metadata["warnings"][0]

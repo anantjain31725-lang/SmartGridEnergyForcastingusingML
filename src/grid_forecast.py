@@ -115,6 +115,8 @@ def forecast(
                     warnings.append("Current weather failed validation or was unavailable. Demand persistence is active.")
                     fallback = True
                 warnings.append("Live model accuracy and interval coverage have not been verified with an operational feed.")
+                if grid.weather_features and not wx_frame.empty:
+                    warnings.append("Live weather features are experimental. The historical proxy test did not measure issued-weather skill.")
 
     if mode == "historical":
         if origin is None:
@@ -182,6 +184,17 @@ def forecast(
         else:
             choice = spec[mode]
             wx = None if wx_frame.empty else wx_frame.iloc[:1].loc[:, list(WEATHER)].to_numpy()
+            if mode == "live" and grid and grid.weather_features and not wx_frame.empty:
+                weather_choice = spec["historical"]
+                if weather_choice.endswith("_weather"):
+                    choice = weather_choice
+                    wx = wx_frame.loc[:, list(WEATHER)].to_numpy()[None, :, :]
+                    bounds = np.asarray(spec["weather_range"])
+                    outside = ((wx < bounds[:, 0]) | (wx > bounds[:, 1])).any(axis=(0, 1))
+                    for field, flag in zip(WEATHER, outside):
+                        warning = f"Live {field} falls outside the training 0.5–99.5 percentile range."
+                        if flag and warning not in warnings:
+                            warnings.append(warning)
             if mode == "historical" and cutoff < bundle["selected_at"]:
                 choice = "previous_week"
             elif (mode == "live" and wx_frame.empty) or not np.isfinite(values[0, -1]) or (

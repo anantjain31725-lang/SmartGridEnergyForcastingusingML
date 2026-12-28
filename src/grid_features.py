@@ -52,15 +52,22 @@ def predict_paths(
     weather: np.ndarray | None = None,
 ) -> np.ndarray:
     """Predict 24 leads with repeated one-step inference or origin-fixed features."""
+    weather_by_lead = (
+        list(np.moveaxis(weather, 1, 0)) if weather is not None and weather.ndim == 3
+        else [weather] * HORIZON
+    )
     if strategy == "direct":
-        features = [feature_matrix(history, origins + lead * HOUR, lead, weather) for lead in range(1, 25)]
+        features = [
+            feature_matrix(history, origins + lead * HOUR, lead, wx)
+            for lead, wx in enumerate(weather_by_lead, start=1)
+        ]
         return np.maximum(0, estimator.predict(np.vstack(features)).reshape(24, len(origins)).T)
     if strategy != "recursive":
         raise ValueError(f"Unknown forecast strategy: {strategy}")
     paths = []
     working = history
-    for lead in range(1, 25):
-        matrix = feature_matrix(working, origins + lead * HOUR, 1, weather)
+    for lead, wx in enumerate(weather_by_lead, start=1):
+        matrix = feature_matrix(working, origins + lead * HOUR, 1, wx)
         prediction = np.maximum(0, estimator.predict(matrix))
         paths.append(prediction)
         working = np.column_stack((working[:, 1:], prediction))
