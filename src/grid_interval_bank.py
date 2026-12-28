@@ -105,7 +105,8 @@ def build(archive: pd.DataFrame, bundle: dict) -> dict:
                     reports.append({"target": target, "method": reporting, "selected_method": method,
                                     "nominal_pct": round(level * 100), "lead": lead + 1,
                                     **interval_statistics(actual[~cal, lead], low[:, lead], high[:, lead], level)})
-    np.savez_compressed(BANK, version=bundle["version"], calibration_end=str(bundle["calibrated_at"]),
+    np.savez_compressed(BANK, version=bundle["version"], artifact_sha256=bundle["artifact_sha256"],
+                        calibration_end=str(bundle["calibrated_at"]),
                         origins=origins.to_numpy().astype("datetime64[h]"), calibration=cal, seasons=seasons,
                         methods=np.asarray(selected), errors=np.asarray(collected))
     pd.DataFrame(reports).to_csv(ROOT / "reports/v21_serving_intervals.csv", index=False, float_format="%.6f")
@@ -119,4 +120,4 @@ if __name__ == "__main__":
     from .grid_forecast import load_bundle
 
     with threadpool_limits(limits=2):
-        print(json.dumps(build(load_hourly(), load_bundle()), indent=2))
+        print(json.dumps(build(load_hourly(), load_bundle(release="2.0-compat")), indent=2))

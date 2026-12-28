@@ -188,11 +188,11 @@ def test_dashboard_pages(tmp_path, monkeypatch):
     monkeypatch.setenv("SMARTGRID_READ_ONLY", "1")
     app = AppTest.from_file(ROOT / "app.py", default_timeout=30).run()
     assert app.metric[0].label == "Peak total demand"
-    for page in app.radio[0].options:
-        app.radio[0].set_value(page).run()
+    for page in app.radio(key="workspace").options:
+        app.radio(key="workspace").set_value(page).run()
         assert app.title[0].value == page
         assert not app.exception and not app.error
-    app.radio[0].set_value("24-Hour Forecast").run()
+    app.radio(key="workspace").set_value("24-Hour Forecast").run()
     mode = next(widget for widget in app.selectbox if widget.label == "Forecast mode")
     mode.set_value("Estimated demand forecasting").run()
     assert not app.exception and not app.error

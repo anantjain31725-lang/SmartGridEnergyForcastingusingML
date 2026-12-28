@@ -23,3 +23,14 @@ jobs:
       - run: python -m pip install -r requirements-dev.txt
       - run: python -m pip check
       - run: python -m pytest -q
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t smartgrid-ci .
+      - run: docker run -d --name smartgrid-ci -p 127.0.0.1:8501:8501 smartgrid-ci
+      - name: Check container health
+        run: curl --fail --retry 15 --retry-delay 2 --retry-connrefused http://127.0.0.1:8501/_stcore/health
+      - name: Verify shipped archive and startup forecast
+        run: |
+          docker exec smartgrid-ci python -c "from src.grid_data import load_hourly; from src.grid_forecast import load_bundle, forecast; assert len(forecast(load_hourly(), load_bundle(), mode='historical').points) == 24"

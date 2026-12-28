@@ -26,6 +26,7 @@ from .grid_features import (
 from .grid_reliability import prediction_bounds
 from .grid_interval_bank import BANK, historical_offsets, load_interval_bank
 from .grid_profiles import estimate_profiles, estimation_method
+from .grid_registry import serving_release
 from .grid_weather import cached_weather as fetch_weather
 
 ARTIFACT_PATH = ROOT / "models/grid_v2.joblib"
@@ -41,7 +42,7 @@ class Forecast:
     metadata: dict
 
 
-def load_bundle(path: Path = ARTIFACT_PATH) -> dict:
+def load_bundle(path: Path = ARTIFACT_PATH, *, release: str | None = None) -> dict:
     """Load a trusted shipped bundle and require its supported serialization versions."""
     expected = path.with_suffix(".sha256").read_text(encoding="ascii").strip()
     with path.open("rb") as handle:
@@ -53,8 +54,14 @@ def load_bundle(path: Path = ARTIFACT_PATH) -> dict:
     if (bundle.get("schema") != SCHEMA or set(bundle.get("targets", {})) != set(TARGETS)
             or bundle.get("sklearn") != sklearn.__version__ or bundle.get("xgboost") != xgboost.__version__):
         raise ValueError("Model bundle is incompatible with the installed dependencies. Install requirements.txt.")
-    if path == ARTIFACT_PATH and BANK.is_file():
-        bundle["interval_bank"] = load_interval_bank()
+    selected_release = serving_release(release)
+    bundle["release"] = selected_release.identifier
+    bundle["artifact_sha256"] = digest
+    if path == ARTIFACT_PATH and selected_release.identifier == "3.0":
+        bank = load_interval_bank()
+        if str(bank.get("artifact_sha256", "")) != digest:
+            raise ValueError("The interval calibration does not match the trusted point artifact.")
+        bundle["interval_bank"] = bank
     return bundle
 
 
@@ -275,6 +282,7 @@ def forecast(
             if mode == "estimated" else "forecast generation time"
         ), "mode": mode, "requested_mode": requested, "weather_source": weather_source,
         "model_version": bundle["version"], "horizon_hours": HORIZON, "methods": methods,
+        "serving_release": bundle.get("release", "custom"),
         "interval_methods": interval_methods, "validation_version": "2.1",
         "warnings": warnings, "fallback": fallback, "uncertainty": available, "coverage_level": coverage,
         "missing_recent_hours": quality_missing, "timezone": (

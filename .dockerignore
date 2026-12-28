@@ -1,0 +1,17 @@
+*
+!requirements.txt
+!app.py
+!src/
+!src/*.py
+!.streamlit/
+!.streamlit/config.toml
+!data/
+!data/processed/
+!data/processed/grid_hourly_v2.csv.gz
+!models/
+!models/grid_v2.joblib
+!models/grid_v2.sha256
+!reports/
+!reports/v2_*
+!reports/v21_*
+!reports/v3_*

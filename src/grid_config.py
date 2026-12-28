@@ -51,3 +51,11 @@ def storage_path() -> Path:
 def read_only() -> bool:
     """Disable writing from a publicly shared dashboard when configured."""
     return os.getenv("SMARTGRID_READ_ONLY", "0") == "1"
+
+
+def storage_mode() -> str:
+    """Choose a public per-session sandbox, local operator database or read-only mode."""
+    mode = "readonly" if read_only() else os.getenv("SMARTGRID_STORAGE_MODE", "local")
+    if mode not in {"local", "session", "readonly"}:
+        raise ValueError("SMARTGRID_STORAGE_MODE must be local, session or readonly.")
+    return mode

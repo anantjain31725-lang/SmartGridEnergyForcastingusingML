@@ -8,12 +8,16 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from .grid_config import live_configuration, read_only, storage_path
+from .grid_config import live_configuration, storage_mode
 from .grid_data import HOUR, LABELS, ROOT, TARGETS, TIME, WEATHER, WEATHER_LIMITS, load_hourly
 from .grid_explain import GROUP_COLUMNS, explain
 from .grid_forecast import default_historical_origin, forecast, latest_hour, load_bundle, simulate_weather
 from .grid_reliability import error_metrics, monitoring_summary
 from .grid_provider import VerifiedCsvProvider
+from .grid_intelligence import apply_demand_scenario, assess
+from .grid_ingest import parse_demand_csv
+from .grid_registry import CHALLENGER, RELEASES
+from .grid_session import dashboard_store
 from .grid_storage import GridStore
 from .scenarios import PRESETS
 
@@ -41,8 +45,7 @@ def report(name: str) -> pd.DataFrame:
 
 
 def existing_store() -> GridStore | None:
-    path = storage_path()
-    return GridStore(path, readonly=True) if path.is_file() else None
+    return dashboard_store(st.session_state)
 
 
 def csv_export(label: str, frame: pd.DataFrame, filename: str, *, index: bool = False) -> None:
@@ -122,7 +125,10 @@ def forecast_page(run, archive: pd.DataFrame, *, overview: bool = False) -> None
     if overview:
         summary(run)
     target = select_target("forecast_target")
-    points, meta = run.points, run.metadata
+    meta = run.metadata
+    visible_hours = 24 if overview else st.radio("Display horizon", (1, 6, 12, 24), index=3,
+                                                 format_func=lambda hours: f"{hours} h", horizontal=True)
+    points = run.points.head(visible_hours)
     data = points[[target, f"{target}_lower", f"{target}_upper"]].copy()
     data.columns = ["Forecast", "Lower", "Upper"]
     if meta["mode"] == "historical":
@@ -145,6 +151,10 @@ def forecast_page(run, archive: pd.DataFrame, *, overview: bool = False) -> None
                                model_version=meta["model_version"], nominal_interval_pct=meta["coverage_level"],
                                weather_source=meta["weather_source"], fallback=meta["fallback"])
         csv_export("Export forecast CSV", export, "smartgrid-forecast.csv", index=True)
+    elif meta["warnings"]:
+        with st.expander("Recent forecast alerts"):
+            for warning in meta["warnings"]:
+                st.write(warning)
 
 
 def scenario_page(archive: pd.DataFrame, bundle: dict) -> None:
@@ -176,8 +186,15 @@ def scenario_page(archive: pd.DataFrame, bundle: dict) -> None:
         return
     for warning in warnings:
         st.warning(warning)
-    st.line_chart(results[["Reference", "Scenario"]], y_label="Demand (source units)",
-                  color=["#a3b0c5", "#52d5e8"])
+    adjustment = st.number_input("Additional demand assumption (%)", min_value=-100., max_value=200.,
+                                 step=5., value=0., help="Applies a uniform multiplier to the weather scenario.")
+    curves = ["Reference", "Scenario"]
+    if adjustment:
+        adjusted = apply_demand_scenario(results["Scenario"], adjustment)
+        results["Demand adjustment"] = adjusted
+        results["Adjusted difference"] = adjusted - results["Reference"]
+        curves.append("Demand adjustment")
+    st.line_chart(results[curves], y_label="Demand (source units)", color=["#a3b0c5", "#52d5e8", "#f1ba78"][:len(curves)])
     st.dataframe(results, width="stretch")
     csv_export("Export scenario CSV", results, "smartgrid-scenario.csv", index=True)
 
@@ -249,6 +266,12 @@ def performance_page() -> None:
                       & intervals["method"].isin(("v2_fixed", "v21_serving"))]
     st.line_chart(bands.pivot(index="lead", columns="method", values="coverage_pct"),
                   x_label="Lead (hours)", y_label="Observed 90% coverage (%)")
+    with st.expander("Serving coverage by season and demand regime"):
+        strata = report("v3_interval_regimes.csv")
+        level = st.selectbox("Coverage level for evaluation", (80, 90, 95), index=1, format_func=lambda value: f"{value}%")
+        window = strata[(strata["target"] == target) & (strata["nominal_pct"] == level) & (strata["lead"] == "all")]
+        st.dataframe(window[["segment", "samples", "coverage_pct", "mean_width", "interval_score"]],
+                     hide_index=True, width="stretch")
     st.markdown("#### Model explanations")
     impact = report("v21_explainability.csv")
     lead = st.selectbox("Explanation lead", [1, 6, 12, 24])
@@ -296,9 +319,14 @@ def reliability_page(run) -> None:
 
 
 def actuals_page(grid) -> None:
-    writable = not read_only()
+    mode = storage_mode()
+    writable = mode != "readonly"
+    if mode == "session":
+        st.info("Uploads and saved forecasts are private to this browser session. Export them before leaving. "
+                "These uploads are observations for analysis and do not enable verified live mode.")
     clock = grid.timezone if grid else "UTC"
     if writable:
+        csv_export("Download observation template", pd.DataFrame(columns=[TIME, *TARGETS]), "smartgrid-template.csv")
         with st.form("actual_entry"):
             stamp = st.text_input("Hour ending (ISO 8601 with offset)",
                                   value=latest_hour(pd.Timestamp.now(tz="UTC"), clock).tz_convert(clock).isoformat())
@@ -315,16 +343,14 @@ def actuals_page(grid) -> None:
             verify_csv = grid and st.checkbox("I verified every CSV reading against the configured grid source")
             if st.button("Import observed demand", disabled=upload is None):
                 try:
-                    if upload.size > 5_000_000:
-                        raise ValueError("Upload a CSV up to 5 MB.")
-                    write_actuals(pd.read_csv(upload, nrows=10_001), clock, grid.provenance if verify_csv else None, replace_csv)
-                except (ValueError, UnicodeError) as exc:
+                    write_actuals(parse_demand_csv(upload.getvalue()), clock, grid.provenance if verify_csv else None, replace_csv)
+                except ValueError as exc:
                     st.error(str(exc))
     else:
         st.info("This deployment uses read-only storage.")
     store = existing_store()
     if not store:
-        st.info("No local demand observations or forecast runs have been recorded.")
+        st.info("No demand observations or forecast runs have been recorded.")
         return
     observations = store.actuals()
     if not observations.empty:
@@ -353,17 +379,76 @@ def actuals_page(grid) -> None:
 
 def write_actuals(rows: pd.DataFrame, clock: str, source: str | None, replace: bool) -> None:
     try:
-        count = GridStore(storage_path(), readonly=read_only()).enter_actuals(rows, timezone=clock, source=source, replace=replace)
+        store = dashboard_store(st.session_state, write=True)
+        count = store.enter_actuals(rows, timezone=clock, source=source, replace=replace)
         if count:
             st.session_state.pop("forecast_key", None)
         st.success(f"{count:,} readings saved. {len(rows) - count:,} existing timestamps skipped.")
-    except (ValueError, sqlite3.Error, OSError) as exc:
+    except ValueError as exc:
         st.error(f"Unable to save observations. {exc}")
+    except (sqlite3.Error, OSError, PermissionError) as exc:
+        LOG.warning("observation_save_failed error_type=%s", type(exc).__name__)
+        st.error("Observation storage is temporarily unavailable or full. Export existing readings if needed.")
+
+
+def grid_page(run) -> None:
+    """Show threshold exposure and ramp rates for the selected forecast series."""
+    target = select_target("grid_target")
+    cap, ramp = st.columns(2)
+    threshold = cap.number_input("Demand threshold (source units)", min_value=0.01, value=None, step=50.,
+                                 help="A planning threshold you supply. Verified asset ratings are unavailable.")
+    ramp_limit = ramp.number_input("Ramp alert limit (source units/hour)", min_value=0.01, value=None, step=10.)
+    assessment = assess(run.points, target, threshold=threshold, ramp_limit=ramp_limit)
+    a, b, c, d = st.columns(4)
+    a.metric("Forecast peak", value_text(assessment.peak) if assessment.peak is not None else "Unavailable")
+    peak = assessment.peak_at
+    local_peak = peak.tz_convert(run.metadata["timezone"]) if peak is not None and peak.tzinfo else peak
+    b.metric("Peak hour", local_peak.strftime("%d %b · %H:%M") if local_peak is not None else "Unavailable",
+             help=display_stamp(peak, run.metadata["timezone"]))
+    c.metric("Largest hourly rise", value_text(assessment.max_rise) if assessment.max_rise is not None else "Unavailable")
+    d.metric("Hours reaching threshold", assessment.exceedance_hours if assessment.exceedance_hours is not None else "—")
+    if assessment.first_exceedance is not None:
+        st.warning(f"First point at or above your threshold · {display_stamp(assessment.first_exceedance, run.metadata['timezone'])}")
+    if assessment.uncertain_hours:
+        st.info(f"{assessment.uncertain_hours} additional hours reach your threshold only at the upper interval bound.")
+    if ramp_limit and assessment.timeline["Ramp alert"].fillna(False).any():
+        count = int(assessment.timeline["Ramp alert"].fillna(False).sum())
+        st.warning(f"{count} hourly changes meet or exceed your selected ramp alert limit.")
+    with st.expander("Demand and model alerts"):
+        for warning in run.metadata["warnings"]:
+            st.write(warning)
+        if not run.metadata["warnings"]:
+            st.caption("No demand or model alerts for this run.")
+    plot = assessment.timeline.rename(columns={"Demand": "Forecast"}).assign(Actual=np.nan)
+    st.altair_chart(demand_chart(plot, run.metadata["coverage_level"], run.metadata["timezone"]), width="stretch")
+    st.bar_chart(assessment.timeline["Ramp"], y_label="Demand change per hour (source units)")
+    st.caption("Ramps use consecutive forecast hours. Thresholds are advisory in source units. Historical uncertainty bounds support interval exposure analysis.")
+    st.dataframe(assessment.timeline, width="stretch")
+    csv_export("Export grid assessment", assessment.timeline, "smartgrid-grid-assessment.csv", index=True)
+
+
+def settings_page(grid) -> None:
+    st.markdown("#### Data and storage")
+    st.write("Archive · 2021–2024 hourly aggregates. The Total series matches a published Delhi research export. "
+             "Zone definitions, physical units and archive timezone remain unverified.")
+    st.write(f"Storage · {storage_mode()}")
+    st.write("Operator-verified live source configured." if grid else "No compatible verified live provider is configured.")
+    st.markdown("#### Model releases")
+    active = bundle_data()
+    history = [*RELEASES.values(), CHALLENGER]
+    st.dataframe(pd.DataFrame([{"Release": item.identifier, "Point model": item.point_model, "Intervals": item.intervals,
+                               "Status": "Active" if item.identifier == active["release"] else item.status}
+                              for item in history]), hide_index=True)
+    st.caption(f"Point artifact {active['version']} · horizons through 24 hours")
+    st.markdown("#### Using the dashboard")
+    st.write("Select an origin for Historical simulation or use Estimated demand forecasting without recent observations. "
+             "Open Grid Intelligence to apply a planning threshold, or Actual Demand Tracking to validate and export readings.")
+    st.link_button("Open the user manual", "https://github.com/anantjain31725-lang/SmartGridEnergyForcastingusingML/blob/smartgrid-v2/docs/USER_MANUAL.md")
 
 
 def main() -> None:
     """Load only the active dashboard page and share the trusted model bundle."""
-    st.set_page_config(page_title="SmartGrid AI 2.1", page_icon="⚡", layout="wide")
+    st.set_page_config(page_title="SmartGrid AI 3.0", page_icon="⚡", layout="wide")
     st.html("""<style>
       .stMainBlockContainer {max-width: 1350px; padding-top: 2.35rem;}
       [data-testid="stMetric"] {border: 1px solid #26374b; background: #111c2b;
@@ -371,14 +456,22 @@ def main() -> None:
       [data-testid="stMetricValue"] {font-size: clamp(1.05rem, 2.05vw, 1.65rem);}
       [data-testid="stSidebar"] {border-right: 1px solid #253348;}
       h1, h2, h3 {letter-spacing: -.035em;}
+      @media (max-width: 620px) {
+        [data-testid="stMetricValue"] {font-size: 1.15rem;}
+        .stMainBlockContainer {padding-top: 1.5rem;}
+      }
     </style>""")
     with st.sidebar:
-        st.title("SmartGrid AI 2.1")
-        page = st.radio("Workspace", ("Overview", "24-Hour Forecast", "Scenario Simulator", "Historical Analytics",
-                                      "Model Performance", "Reliability Centre", "Actual Demand Tracking"))
+        st.title("SmartGrid AI 3.0")
+        page = st.radio("Workspace", ("Overview", "24-Hour Forecast", "Grid Intelligence", "Scenario Simulator",
+                                      "Historical Analytics", "Model Performance", "Reliability Centre",
+                                      "Actual Demand Tracking", "Settings and Documentation"), key="workspace")
     st.title(page)
     try:
-        grid = live_configuration()
+        grid = live_configuration() if storage_mode() != "session" else None
+        if page == "Settings and Documentation":
+            settings_page(grid)
+            return
         if page == "Actual Demand Tracking":
             actuals_page(grid)
             return
@@ -425,11 +518,16 @@ def main() -> None:
             st.warning(meta["warnings"][0])
         if page == "Reliability Centre":
             reliability_page(run)
+        elif page == "Grid Intelligence":
+            grid_page(run)
         else:
             forecast_page(run, archive, overview=page == "Overview")
-        if not read_only() and st.button("Save this forecast run"):
-            GridStore(storage_path(), readonly=read_only()).record(run)
+        if storage_mode() != "readonly" and st.button("Save this forecast run"):
+            dashboard_store(st.session_state, write=True).record(run)
             st.success("Forecast run saved.")
-    except (ValueError, OSError, sqlite3.Error) as exc:
+    except ValueError as exc:
         LOG.warning("dashboard_unavailable page=%s error_type=%s", page, type(exc).__name__)
         st.error(str(exc))
+    except (OSError, sqlite3.Error) as exc:
+        LOG.warning("dashboard_unavailable page=%s error_type=%s", page, type(exc).__name__)
+        st.error("A required archive, report or storage service is unavailable. Contact the deployment operator.")

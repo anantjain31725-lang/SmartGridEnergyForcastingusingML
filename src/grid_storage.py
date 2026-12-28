@@ -42,6 +42,7 @@ CREATE TABLE IF NOT EXISTS forecast_points (
 CREATE INDEX IF NOT EXISTS forecast_matches ON forecast_points(timestamp, target);
 """
 _INIT_LOCK = Lock()
+SCHEMA_VERSION = 1
 
 
 def _utc_key(stamp: pd.Timestamp) -> str:
@@ -52,15 +53,26 @@ def _utc_key(stamp: pd.Timestamp) -> str:
 class GridStore:
     """Use one connection per transaction and keep batch writes atomic."""
 
-    def __init__(self, path: Path, *, readonly: bool = False) -> None:
+    def __init__(self, path: Path, *, readonly: bool = False, sandbox: bool = False) -> None:
         self.path = path.expanduser().resolve()
         self.readonly = readonly
+        self.sandbox = sandbox
         if not readonly:
             self.path.parent.mkdir(parents=True, exist_ok=True)
             with _INIT_LOCK, self.connection(write=True) as connection:
-                if not connection.execute("SELECT 1 FROM sqlite_master WHERE name='forecast_points'").fetchone():
+                version = connection.execute("PRAGMA user_version").fetchone()[0]
+                if version > SCHEMA_VERSION:
+                    raise ValueError("The observations database needs a newer application release.")
+                if version == 0:
                     connection.execute("PRAGMA journal_mode=WAL")
-                    connection.executescript(SCHEMA)
+                    connection.executescript(f"""
+                    BEGIN IMMEDIATE;
+                    {SCHEMA}
+                    CREATE INDEX IF NOT EXISTS actuals_source_recorded ON actuals(source, recorded_at, timestamp);
+                    CREATE INDEX IF NOT EXISTS forecast_runs_generated ON forecast_runs(generated_at);
+                    PRAGMA user_version={SCHEMA_VERSION};
+                    COMMIT;
+                    """)
 
     @contextmanager
     def connection(self, *, write: bool = False):
@@ -70,6 +82,8 @@ class GridStore:
         connection = sqlite3.connect(address, timeout=5, uri=self.readonly)
         try:
             connection.execute("PRAGMA foreign_keys=ON")
+            if write and self.sandbox:
+                connection.execute("PRAGMA max_page_count=2048")
             with connection:
                 yield connection
         finally:
