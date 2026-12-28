@@ -1,10 +1,20 @@
 # Reliability engineering
 
+## V2.1 operational behavior
+
+The current-demand freshness setting is configurable from greater than zero through 60 minutes. A complete latest-hour reading and the configured maximum age are both required. Fixed UTC-phase validation prevents silently shifting sources with fractional daylight-saving clock changes. SQLite reads return only the configured source's observations already recorded by the request cutoff. The verified CSV workflow supports manual submission and upload with operator attestation. No external utility API has a verified mapping to all four trained series.
+
+Weather responses are validated before caching. The cache is bounded to 32 coordinate/horizon keys and holds successful responses for five minutes. An HTTP 502, 503 or 504, timeout or connection error permits one retry. Faults and invalid values still route live demand to the explicit fallback. Retrieval time is exposed separately from forecast generation time.
+
+For historical ML forecasts, the shipped interval bank uses methods selected before the original V2 holdout. The selected bank method is seasonal for Zone 1 and asymmetric for Zones 2–3 and Total. A rolling or adaptive research replay receives only earlier matured outcomes. Legacy fallback forecasts still use the existing calibrated symmetric radii where available. Live and estimated modes have no verified interval coverage, so bounds remain unavailable there.
+
+Repeated saves of an identical run are idempotent. SQLite wraps the run and its points in one transaction and uses WAL for local concurrency. Drift comparisons balance six-hour lead buckets, using only buckets with at least six observations in each of two consecutive 48-reading windows.
+
 ## Modes and freshness
 
 - **Historical simulation** uses only readings through the selected origin and holds the origin-hour weather constant if available. Early origins use previous-week persistence until model selection is complete. Calibrated bands become available once calibration has ended.
 - **Live demand forecasting** requires deployment configuration and all four verified demand readings for the latest closed grid hour. A stale or missing origin switches to estimated mode with a warning. The weather request uses verified coordinates, UTC times and the 24 forecast timestamps. A failed or invalid response selects a demand persistence fallback. Open-Meteo values are shown when available. Live forecasts default to weather-free models. An experimental opt-in uses per-lead Open-Meteo forecasts for targets whose historical winner used weather. [Open-Meteo API reference](https://open-meteo.com/en/docs)
-- **Estimated demand forecasting** shifts the forecast origin back by whole 52-week periods until it falls inside the historical archive. A median of the eight preceding matching weekday/hour readings is used when at least four values are present. Sparse hours remain unavailable. Live and estimated interval bands are withheld until deployment-specific calibration is supported.
+- **Estimated demand forecasting** uses calendar-median, previous-year seasonal or recency-weighted historical profiles, depending on available demand age. Profiles share weekday and hour keys and use observations through the available cutoff. Sparse hours remain unavailable. Live and estimated interval bands are withheld until deployment-specific calibration is supported.
 
 Input timestamps retain missing hours. Demand checks surface gaps, extreme training-range departures, and a large jump from the recent median using a median absolute deviation rule. Scenario weather receives physical-range and training-range checks.
 

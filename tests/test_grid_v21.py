@@ -16,6 +16,7 @@ from src.grid_provider import VerifiedCsvProvider
 from src.grid_storage import GridStore
 from src.grid_weather import _request, cached_weather
 from src.scenarios import PRESETS
+from src.validate_v21 import folds, partition_origins
 
 
 @pytest.fixture(scope="module")
@@ -38,6 +39,21 @@ def test_interval_methods_observe_residuals_sequentially():
         stats = interval_statistics(actual, low, high, .90)
         assert stats["samples"] == 72 and stats["eligible"] == 72
         assert stats["interval_score"] >= stats["mean_width"]
+
+
+def test_nested_folds_do_not_cross_partition_outcomes():
+    values = np.ones(34561)
+    previous_outer_end = None
+    for fold in folds(len(values)):
+        partitions = partition_origins(fold, values)
+        boundaries = (fold["fit_end"], fold["selection_end"], fold["calibration_end"], fold["test_end"])
+        for origins, left, right in zip(partitions.values(), boundaries, boundaries[1:]):
+            assert origins[0] + 1 == left
+            assert origins[-1] + 24 < right
+            assert (np.diff(origins) == 25).all()
+        if previous_outer_end is not None:
+            assert previous_outer_end == fold["calibration_end"]
+        previous_outer_end = fold["test_end"]
 
 
 def test_bank_has_no_future_information(shared_archive):

@@ -1,0 +1,11 @@
+{
+  "load_seconds": 0.675,
+  "historical_median_ms": 214.28,
+  "historical_max_ms": 304.08,
+  "estimated_median_ms": 29.43,
+  "estimated_max_ms": 36.42,
+  "WorkingSet64": 205189120,
+  "PeakWorkingSet64": 206372864,
+  "point_artifact_bytes": 1926297,
+  "interval_bank_bytes": 262274
+}

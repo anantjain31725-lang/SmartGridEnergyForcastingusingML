@@ -1,8 +1,8 @@
-# SmartGrid AI 2.0
+# SmartGrid AI 2.1
 
 SmartGrid AI forecasts hourly electricity demand for three zones and an independent total series. The Streamlit dashboard supports historical simulation, current estimates, operator-verified live demand, scenario analysis and forecast error tracking.
 
-The supplied archive ends in December 2024. Its geography, timezone, the physical units of its demand fields and the definitions of its zones are unverified. Forecasts use source units. The dashboard defaults to historical simulation. Live mode requires a verified, compatible source and a complete set of recent observations.
+The supplied archive ends in December 2024. A public Delhi research export matches all 3,000 compared total-demand observations. The exact collection source, timezone, physical units and three zone definitions remain unverified. Forecasts use source units. The dashboard defaults to historical simulation. Live mode requires compatible, verified observations.
 
 ## Run locally
 
@@ -25,7 +25,30 @@ python -m src.grid_data
 python -m src.train_v2
 ```
 
-## Final historical holdout
+To reproduce the V2.1 research reports:
+
+```bash
+python -m pip install -r requirements-research.txt
+python -m src.validate_v21
+python -m src.grid_interval_bank
+python -m src.grid_explain
+python -m src.report_v21
+```
+
+## V2.1 nested chronological validation
+
+Pooled 24-lead MAE in source units on common evaluation origins. The V2 recipe is refit and reselected within each fold. The V2.1 policy selects across candidate models by lead. This experiment evaluates the policy across three retrospective assessment blocks. The dashboard continues to serve the compact V2 point bundle, with V2.1 interval calibration and estimated-demand profiles.
+
+| Series | V2 recipe | V2.1 point policy |
+|---|---:|---:|
+| Zone 1 | 167.54 | 157.05 |
+| Zone 2 | 149.23 | 142.19 |
+| Zone 3 | 108.32 | 104.16 |
+| Total | 413.03 | 393.97 |
+
+For Total, the nested nominal 90% interval policy achieved 90.39% pooled coverage, compared with 89.57% for the refitted V2 recipe. Per-lead results and the separate serving bundle comparison are available in the [evaluation](docs/MODEL_EVALUATION.md).
+
+## Original V2 historical holdout
 
 MAE across all 24 forecast leads in source units. The legacy comparator was refitted and evaluated on the same periods and hours.
 

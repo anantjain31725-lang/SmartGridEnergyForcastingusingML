@@ -1,5 +1,20 @@
 # Technical audit
 
+## V2.1 follow-up to `d9040a7`
+
+| Finding | Resolution |
+|---|---|
+| `asfreq("h")` silently dropped measurements across two UTC-hour phases, possible when a timezone changes its offset by 30 minutes. | Validate uniform UTC phase before reindexing. An incompatible verified input triggers estimated mode and a warning. |
+| Run identity was generated on every save, allowing duplicates and a moving comparison tie-break. | Deterministic run identity and atomic insert under concurrent retries. Initialize SQLite schema once per process/path startup when needed. |
+| Verified observations had timestamps but no read-time filter in the provider path. A UI session could also retain an older current run after its hour changed. | Source-scoped provider filters recorded time and observation time. Current dashboard runs key on the closed hour, verified configuration and freshness state. Uploads invalidate the UI forecast cache. |
+| The weather service was called on every refresh, without a transient retry or cached retrieval timestamp. | Validate response shape, retry selected transient failures once, and cache successful responses for five minutes. Report retrieval age source metadata. |
+| Serialized model compatibility was checked only after loading the bytes. | Verify the shipped SHA-256 checksum from the open file before joblib loads it, then enforce model schema and versions. |
+| Drift errors pooled different mixes of forecast leads. | Compare the same sufficiently represented six-hour lead groups in successive observation windows. |
+| Reusing the V2 test to choose new models or interval widths would taint the comparison. | Use nested chronological assessment, and report shipped-model interval results on the earlier holdout separately. |
+| The previous archive included a single lagged estimate with no age sensitivity comparison. | Replay four profile methods across six age conditions on comparable cases. Serve a profile appropriate to age and keep estimated mode distinct. |
+
+The current five-minute legacy API remains experimental. Its weather perturbations and V2 archival benchmark are excluded from live-feed validation.
+
 Baseline `be72f57` on the fork's `smartgrid-v2` branch. All 12 existing tests passed before changes. The baseline shipped a five-minute model suite, a separate hourly artifact, processed inputs, reports and a Streamlit dashboard. The original five-minute input was available locally and omitted from Git because of its size.
 
 | Severity | Finding and evidence | V2 resolution |

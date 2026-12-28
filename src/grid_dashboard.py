@@ -10,8 +10,10 @@ import streamlit as st
 
 from .grid_config import live_configuration, read_only, storage_path
 from .grid_data import HOUR, LABELS, ROOT, TARGETS, TIME, WEATHER, WEATHER_LIMITS, load_hourly
+from .grid_explain import GROUP_COLUMNS, explain
 from .grid_forecast import default_historical_origin, forecast, latest_hour, load_bundle, simulate_weather
 from .grid_reliability import error_metrics, monitoring_summary
+from .grid_provider import VerifiedCsvProvider
 from .grid_storage import GridStore
 from .scenarios import PRESETS
 
@@ -237,6 +239,37 @@ def performance_page() -> None:
         y=alt.Y("count():Q", title="Forecast points")
     ), width="stretch")
     csv_export("Export experiment metrics", metrics, "smartgrid-model-metrics.csv")
+    st.markdown("#### Nested validation")
+    point = report("v21_point.csv")
+    comparison = point[(point["target"] == target) & (point["lead"] == "all") & (point["segment"] == "all")
+                       & point["model"].isin(("v2_recipe", "v21_policy", "fixed_fit"))]
+    st.dataframe(comparison[["fold", "model", "samples", "mae", "rmse", "bias"]], hide_index=True, width="stretch")
+    intervals = report("v21_serving_intervals.csv")
+    bands = intervals[(intervals["target"] == target) & (intervals["nominal_pct"] == 90)
+                      & intervals["method"].isin(("v2_fixed", "v21_serving"))]
+    st.line_chart(bands.pivot(index="lead", columns="method", values="coverage_pct"),
+                  x_label="Lead (hours)", y_label="Observed 90% coverage (%)")
+    st.markdown("#### Model explanations")
+    impact = report("v21_explainability.csv")
+    lead = st.selectbox("Explanation lead", [1, 6, 12, 24])
+    values = impact[(impact["target"] == target) & (impact["lead"] == lead)]
+    st.bar_chart(values, x="group", y="mean_absolute_effect", x_label="Feature group",
+                 y_label="Mean absolute contribution (source units)")
+    st.caption("Global values average grouped Shapley effects over sampled holdout origins. "
+               "The effects describe predictive associations relative to the model’s training medians.")
+    base = default_historical_origin(archive_data(), bundle_data())
+    stamp = st.text_input("Local explanation origin (archive clock)", value=str(base))
+    if st.button("Explain this forecast"):
+        try:
+            from threadpoolctl import threadpool_limits
+
+            with st.spinner("Evaluating feature groups…"), threadpool_limits(limits=2, user_api="openmp"):
+                local = explain(archive_data(), bundle_data(), target, pd.DatetimeIndex([pd.Timestamp(stamp)]))
+            row = local.loc[local["lead"] == lead].iloc[0]
+            st.caption(f"Reference {row['Reference']:,.1f} · Forecast {row['Forecast']:,.1f} source units")
+            st.bar_chart(pd.DataFrame({"Contribution": {group: row[group] for group in GROUP_COLUMNS if group in row}}))
+        except (ValueError, TypeError) as exc:
+            st.warning(str(exc))
 
 
 def reliability_page(run) -> None:
@@ -259,7 +292,7 @@ def reliability_page(run) -> None:
         st.info("Error monitoring starts once saved current forecasts have matching actual demand readings.")
     else:
         st.dataframe(metrics, width="stretch", hide_index=True)
-        st.caption("A drift alert compares MAE over consecutive sets of 48 matched observations per series, mode and model version.")
+        st.caption("A drift alert compares consecutive sets of 48 errors, balancing lead buckets with enough observations in both sets.")
 
 
 def actuals_page(grid) -> None:
@@ -321,6 +354,8 @@ def actuals_page(grid) -> None:
 def write_actuals(rows: pd.DataFrame, clock: str, source: str | None, replace: bool) -> None:
     try:
         count = GridStore(storage_path(), readonly=read_only()).enter_actuals(rows, timezone=clock, source=source, replace=replace)
+        if count:
+            st.session_state.pop("forecast_key", None)
         st.success(f"{count:,} readings saved. {len(rows) - count:,} existing timestamps skipped.")
     except (ValueError, sqlite3.Error, OSError) as exc:
         st.error(f"Unable to save observations. {exc}")
@@ -328,7 +363,7 @@ def write_actuals(rows: pd.DataFrame, clock: str, source: str | None, replace: b
 
 def main() -> None:
     """Load only the active dashboard page and share the trusted model bundle."""
-    st.set_page_config(page_title="SmartGrid AI 2.0", page_icon="⚡", layout="wide")
+    st.set_page_config(page_title="SmartGrid AI 2.1", page_icon="⚡", layout="wide")
     st.html("""<style>
       .stMainBlockContainer {max-width: 1350px; padding-top: 2.35rem;}
       [data-testid="stMetric"] {border: 1px solid #26374b; background: #111c2b;
@@ -338,7 +373,7 @@ def main() -> None:
       h1, h2, h3 {letter-spacing: -.035em;}
     </style>""")
     with st.sidebar:
-        st.title("SmartGrid AI 2.0")
+        st.title("SmartGrid AI 2.1")
         page = st.radio("Workspace", ("Overview", "24-Hour Forecast", "Scenario Simulator", "Historical Analytics",
                                       "Model Performance", "Reliability Centre", "Actual Demand Tracking"))
     st.title(page)
@@ -370,13 +405,17 @@ def main() -> None:
                 origin = pd.Timestamp(datetime.combine(date, datetime.min.time())) + hour * HOUR
             level = st.selectbox("Nominal interval", (80, 90, 95), index=1, format_func=lambda value: f"{value}%")
             generate = st.button("Generate forecast", type="primary", width="stretch")
-            st.caption("Archive geography, timezone and demand units are unverified.")
-        run_key = (mode, origin, level)
+            st.caption("Total matches a Delhi research export. Zone geography, timezone and demand units are unverified.")
+        now = pd.Timestamp.now(tz="UTC")
+        current_hour = latest_hour(now, grid.timezone if grid else "UTC") if mode != "historical" else None
+        fresh = (now - current_hour).total_seconds() / 60 <= grid.max_demand_age_minutes if grid and current_hour else None
+        run_key = (mode, origin, level, current_hour, fresh, grid)
         if generate or st.session_state.get("forecast_key") != run_key:
             store = existing_store() if mode == "live" and grid else None
-            observations = store.actuals(source=grid.provenance, since=pd.Timestamp.now(tz="UTC") - 57 * 24 * HOUR) if store else None
+            observations = VerifiedCsvProvider(store).recent(grid, as_of=now) if store else None
             with st.spinner("Generating 24-hour demand forecast…"):
-                run = forecast(archive, bundle, mode=mode, origin=origin, observed=observations, grid=grid, coverage=level)
+                run = forecast(archive, bundle, mode=mode, origin=origin, observed=observations, grid=grid,
+                               coverage=level, now=now)
             st.session_state.forecast_key = run_key
             st.session_state.forecast_run = run
         run = st.session_state.forecast_run

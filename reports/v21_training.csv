@@ -1,0 +1,181 @@
+target,fold,model,train_end,rows,seconds
+demand_zone_1_mw,1,ridge_recursive,17281,14041,0.025691
+demand_zone_1_mw,1,hgb_recursive,17281,14041,0.660986
+demand_zone_1_mw,1,random_forest_recursive,17281,14041,1.781530
+demand_zone_1_mw,1,xgboost_recursive,17281,14041,0.263388
+demand_zone_1_mw,1,ridge_direct,17281,64686,0.069575
+demand_zone_1_mw,1,hgb_direct,17281,64686,1.088118
+demand_zone_1_mw,1,random_forest_direct,17281,64686,8.528216
+demand_zone_1_mw,1,xgboost_direct,17281,64686,0.652332
+demand_zone_1_mw,1,hgb_recursive_weather,17281,14041,0.669240
+demand_zone_1_mw,1,hgb_direct_weather,17281,64686,1.268505
+demand_zone_1_mw,1,elastic_net_direct,17281,64686,0.147889
+demand_zone_1_mw,1,hgb_small_direct,17281,64686,0.906382
+demand_zone_1_mw,1,xgb_shallow_direct,17281,64686,1.198831
+demand_zone_1_mw,1,xgb_deep_direct,17281,64686,1.323733
+demand_zone_1_mw,1,lightgbm_direct,17281,64686,0.806778
+demand_zone_1_mw,2,ridge_recursive,21082,17498,0.020627
+demand_zone_1_mw,2,hgb_recursive,21082,17498,0.679214
+demand_zone_1_mw,2,random_forest_recursive,21082,17498,2.349454
+demand_zone_1_mw,2,xgboost_recursive,21082,17498,0.330128
+demand_zone_1_mw,2,ridge_direct,21082,81136,0.074622
+demand_zone_1_mw,2,hgb_direct,21082,81136,1.229218
+demand_zone_1_mw,2,random_forest_direct,21082,81136,11.072427
+demand_zone_1_mw,2,xgboost_direct,21082,81136,0.763450
+demand_zone_1_mw,2,hgb_recursive_weather,21082,17498,0.729336
+demand_zone_1_mw,2,hgb_direct_weather,21082,81136,1.446184
+demand_zone_1_mw,2,elastic_net_direct,21082,81136,0.155973
+demand_zone_1_mw,2,hgb_small_direct,21082,81136,1.080216
+demand_zone_1_mw,2,xgb_shallow_direct,21082,81136,1.415019
+demand_zone_1_mw,2,xgb_deep_direct,21082,81136,1.613411
+demand_zone_1_mw,2,lightgbm_direct,21082,81136,0.994113
+demand_zone_1_mw,3,ridge_recursive,24884,20954,0.020565
+demand_zone_1_mw,3,hgb_recursive,24884,20954,0.701308
+demand_zone_1_mw,3,random_forest_recursive,24884,20954,2.759396
+demand_zone_1_mw,3,xgboost_recursive,24884,20954,0.323795
+demand_zone_1_mw,3,ridge_direct,24884,97616,0.091433
+demand_zone_1_mw,3,hgb_direct,24884,97616,1.360461
+demand_zone_1_mw,3,random_forest_direct,24884,97616,13.453946
+demand_zone_1_mw,3,xgboost_direct,24884,97616,0.899573
+demand_zone_1_mw,3,hgb_recursive_weather,24884,20954,0.857630
+demand_zone_1_mw,3,hgb_direct_weather,24884,97616,1.682259
+demand_zone_1_mw,3,elastic_net_direct,24884,97616,0.166795
+demand_zone_1_mw,3,hgb_small_direct,24884,97616,1.292799
+demand_zone_1_mw,3,xgb_shallow_direct,24884,97616,1.788463
+demand_zone_1_mw,3,xgb_deep_direct,24884,97616,1.859922
+demand_zone_1_mw,3,lightgbm_direct,24884,97616,1.069199
+demand_zone_2_mw,1,ridge_recursive,17281,14041,0.017292
+demand_zone_2_mw,1,hgb_recursive,17281,14041,0.626048
+demand_zone_2_mw,1,random_forest_recursive,17281,14041,1.682018
+demand_zone_2_mw,1,xgboost_recursive,17281,14041,0.273171
+demand_zone_2_mw,1,ridge_direct,17281,64686,0.060676
+demand_zone_2_mw,1,hgb_direct,17281,64686,1.081099
+demand_zone_2_mw,1,random_forest_direct,17281,64686,8.580907
+demand_zone_2_mw,1,xgboost_direct,17281,64686,0.704551
+demand_zone_2_mw,1,hgb_recursive_weather,17281,14041,0.806849
+demand_zone_2_mw,1,hgb_direct_weather,17281,64686,1.448226
+demand_zone_2_mw,1,elastic_net_direct,17281,64686,0.135806
+demand_zone_2_mw,1,hgb_small_direct,17281,64686,0.982107
+demand_zone_2_mw,1,xgb_shallow_direct,17281,64686,1.150215
+demand_zone_2_mw,1,xgb_deep_direct,17281,64686,1.454318
+demand_zone_2_mw,1,lightgbm_direct,17281,64686,0.811568
+demand_zone_2_mw,2,ridge_recursive,21082,17498,0.019793
+demand_zone_2_mw,2,hgb_recursive,21082,17498,0.768237
+demand_zone_2_mw,2,random_forest_recursive,21082,17498,2.300375
+demand_zone_2_mw,2,xgboost_recursive,21082,17498,0.306146
+demand_zone_2_mw,2,ridge_direct,21082,81136,0.097026
+demand_zone_2_mw,2,hgb_direct,21082,81136,1.219018
+demand_zone_2_mw,2,random_forest_direct,21082,81136,11.159709
+demand_zone_2_mw,2,xgboost_direct,21082,81136,0.780504
+demand_zone_2_mw,2,hgb_recursive_weather,21082,17498,0.757247
+demand_zone_2_mw,2,hgb_direct_weather,21082,81136,1.497816
+demand_zone_2_mw,2,elastic_net_direct,21082,81136,0.157918
+demand_zone_2_mw,2,hgb_small_direct,21082,81136,1.020283
+demand_zone_2_mw,2,xgb_shallow_direct,21082,81136,1.379592
+demand_zone_2_mw,2,xgb_deep_direct,21082,81136,1.624246
+demand_zone_2_mw,2,lightgbm_direct,21082,81136,0.933357
+demand_zone_2_mw,3,ridge_recursive,24884,20954,0.024834
+demand_zone_2_mw,3,hgb_recursive,24884,20954,0.724542
+demand_zone_2_mw,3,random_forest_recursive,24884,20954,2.678778
+demand_zone_2_mw,3,xgboost_recursive,24884,20954,0.330301
+demand_zone_2_mw,3,ridge_direct,24884,97616,0.091567
+demand_zone_2_mw,3,hgb_direct,24884,97616,1.435789
+demand_zone_2_mw,3,random_forest_direct,24884,97616,14.167393
+demand_zone_2_mw,3,xgboost_direct,24884,97616,0.878420
+demand_zone_2_mw,3,hgb_recursive_weather,24884,20954,0.824003
+demand_zone_2_mw,3,hgb_direct_weather,24884,97616,1.691596
+demand_zone_2_mw,3,elastic_net_direct,24884,97616,0.179701
+demand_zone_2_mw,3,hgb_small_direct,24884,97616,1.244401
+demand_zone_2_mw,3,xgb_shallow_direct,24884,97616,1.661434
+demand_zone_2_mw,3,xgb_deep_direct,24884,97616,1.911691
+demand_zone_2_mw,3,lightgbm_direct,24884,97616,1.086305
+demand_zone_3_mw,1,ridge_recursive,17281,14041,0.016707
+demand_zone_3_mw,1,hgb_recursive,17281,14041,0.626084
+demand_zone_3_mw,1,random_forest_recursive,17281,14041,1.737622
+demand_zone_3_mw,1,xgboost_recursive,17281,14041,0.280379
+demand_zone_3_mw,1,ridge_direct,17281,64686,0.060545
+demand_zone_3_mw,1,hgb_direct,17281,64686,1.076649
+demand_zone_3_mw,1,random_forest_direct,17281,64686,8.385879
+demand_zone_3_mw,1,xgboost_direct,17281,64686,0.665806
+demand_zone_3_mw,1,hgb_recursive_weather,17281,14041,0.674843
+demand_zone_3_mw,1,hgb_direct_weather,17281,64686,1.301662
+demand_zone_3_mw,1,elastic_net_direct,17281,64686,0.131826
+demand_zone_3_mw,1,hgb_small_direct,17281,64686,0.861618
+demand_zone_3_mw,1,xgb_shallow_direct,17281,64686,1.126054
+demand_zone_3_mw,1,xgb_deep_direct,17281,64686,1.309645
+demand_zone_3_mw,1,lightgbm_direct,17281,64686,0.772531
+demand_zone_3_mw,2,ridge_recursive,21082,17498,0.019499
+demand_zone_3_mw,2,hgb_recursive,21082,17498,0.648311
+demand_zone_3_mw,2,random_forest_recursive,21082,17498,2.319505
+demand_zone_3_mw,2,xgboost_recursive,21082,17498,0.324836
+demand_zone_3_mw,2,ridge_direct,21082,81136,0.072679
+demand_zone_3_mw,2,hgb_direct,21082,81136,1.219654
+demand_zone_3_mw,2,random_forest_direct,21082,81136,11.664662
+demand_zone_3_mw,2,xgboost_direct,21082,81136,0.776907
+demand_zone_3_mw,2,hgb_recursive_weather,21082,17498,0.752161
+demand_zone_3_mw,2,hgb_direct_weather,21082,81136,1.482808
+demand_zone_3_mw,2,elastic_net_direct,21082,81136,0.124810
+demand_zone_3_mw,2,hgb_small_direct,21082,81136,0.982157
+demand_zone_3_mw,2,xgb_shallow_direct,21082,81136,1.376776
+demand_zone_3_mw,2,xgb_deep_direct,21082,81136,1.675794
+demand_zone_3_mw,2,lightgbm_direct,21082,81136,0.954732
+demand_zone_3_mw,3,ridge_recursive,24884,20954,0.024074
+demand_zone_3_mw,3,hgb_recursive,24884,20954,0.682591
+demand_zone_3_mw,3,random_forest_recursive,24884,20954,2.914075
+demand_zone_3_mw,3,xgboost_recursive,24884,20954,0.310122
+demand_zone_3_mw,3,ridge_direct,24884,97616,0.087840
+demand_zone_3_mw,3,hgb_direct,24884,97616,1.394330
+demand_zone_3_mw,3,random_forest_direct,24884,97616,13.703064
+demand_zone_3_mw,3,xgboost_direct,24884,97616,0.898518
+demand_zone_3_mw,3,hgb_recursive_weather,24884,20954,0.786989
+demand_zone_3_mw,3,hgb_direct_weather,24884,97616,1.782459
+demand_zone_3_mw,3,elastic_net_direct,24884,97616,0.146934
+demand_zone_3_mw,3,hgb_small_direct,24884,97616,1.271855
+demand_zone_3_mw,3,xgb_shallow_direct,24884,97616,1.606801
+demand_zone_3_mw,3,xgb_deep_direct,24884,97616,1.952567
+demand_zone_3_mw,3,lightgbm_direct,24884,97616,1.085572
+Power demand,1,ridge_recursive,17281,14041,0.016178
+Power demand,1,hgb_recursive,17281,14041,0.655845
+Power demand,1,random_forest_recursive,17281,14041,1.721608
+Power demand,1,xgboost_recursive,17281,14041,0.294844
+Power demand,1,ridge_direct,17281,64686,0.065839
+Power demand,1,hgb_direct,17281,64686,1.116440
+Power demand,1,random_forest_direct,17281,64686,8.359566
+Power demand,1,xgboost_direct,17281,64686,0.677967
+Power demand,1,hgb_recursive_weather,17281,14041,0.757920
+Power demand,1,hgb_direct_weather,17281,64686,1.341825
+Power demand,1,elastic_net_direct,17281,64686,0.141394
+Power demand,1,hgb_small_direct,17281,64686,0.940757
+Power demand,1,xgb_shallow_direct,17281,64686,1.138429
+Power demand,1,xgb_deep_direct,17281,64686,1.380355
+Power demand,1,lightgbm_direct,17281,64686,0.807109
+Power demand,2,ridge_recursive,21082,17498,0.018809
+Power demand,2,hgb_recursive,21082,17498,0.681943
+Power demand,2,random_forest_recursive,21082,17498,2.224053
+Power demand,2,xgboost_recursive,21082,17498,0.332009
+Power demand,2,ridge_direct,21082,81136,0.078223
+Power demand,2,hgb_direct,21082,81136,1.282561
+Power demand,2,random_forest_direct,21082,81136,11.447617
+Power demand,2,xgboost_direct,21082,81136,0.757647
+Power demand,2,hgb_recursive_weather,21082,17498,0.724926
+Power demand,2,hgb_direct_weather,21082,81136,1.541081
+Power demand,2,elastic_net_direct,21082,81136,0.161644
+Power demand,2,hgb_small_direct,21082,81136,1.092257
+Power demand,2,xgb_shallow_direct,21082,81136,1.436576
+Power demand,2,xgb_deep_direct,21082,81136,1.572206
+Power demand,2,lightgbm_direct,21082,81136,0.933365
+Power demand,3,ridge_recursive,24884,20954,0.021987
+Power demand,3,hgb_recursive,24884,20954,0.714384
+Power demand,3,random_forest_recursive,24884,20954,2.679470
+Power demand,3,xgboost_recursive,24884,20954,0.341485
+Power demand,3,ridge_direct,24884,97616,0.089050
+Power demand,3,hgb_direct,24884,97616,1.426050
+Power demand,3,random_forest_direct,24884,97616,13.344774
+Power demand,3,xgboost_direct,24884,97616,0.910386
+Power demand,3,hgb_recursive_weather,24884,20954,0.844200
+Power demand,3,hgb_direct_weather,24884,97616,1.673634
+Power demand,3,elastic_net_direct,24884,97616,0.178446
+Power demand,3,hgb_small_direct,24884,97616,1.137662
+Power demand,3,xgb_shallow_direct,24884,97616,1.670413
+Power demand,3,xgb_deep_direct,24884,97616,1.850432
+Power demand,3,lightgbm_direct,24884,97616,1.088035

@@ -1,5 +1,57 @@
 # Model evaluation
 
+## V2.1 retrospective nested validation
+
+Three disjoint assessment blocks end on 15 January, 22 June and 12 December 2024. Each fold rebuilds training, inner model-selection and inner calibration periods before its assessment. The original V2 holdout was already examined, so these are chronological retrospective estimates on the same archive. Prospective skill remains unmeasured. See [fold timestamps and decisions](../reports/v21_validation.json).
+
+The comparison reproduces the V2 selection recipe inside each fold and evaluates the V2.1 policy on the same points. The V2.1 pool adds compact HGB, ElasticNet, LightGBM, two bounded XGBoost settings, a validation-weighted top-three ensemble, lead-specific selection and a shrunk lead-specific residual bias correction. It reverts to the V2 winner unless its selected candidate reduces inner validation MAE by over 1.5%. A separate fixed-fit comparator freezes the first fit prefix and repeats model selection over each fold's respective validation period.
+
+| Series | Fixed fit | V2 recipe | V2.1 policy |
+|---|---:|---:|---:|
+| Zone 1 | 179.45 | 167.54 | 157.05 |
+| Zone 2 | 159.18 | 149.23 | 142.19 |
+| Zone 3 | 114.80 | 108.32 | 104.16 |
+| Total | 438.46 | 413.03 | 393.97 |
+
+Lead-specific selection won inner validation in every fold and series. For Total, tuned deeper XGBoost scored 405.84, the ensemble 406.83, residual correction 412.48, LightGBM 416.19 and ElasticNet 494.65. For Zone 3, the ensemble, residual correction and deeper XGBoost were close at 106.85–106.93. No candidate's retrospective score is used as a live performance claim. Serving retains the smaller V2 point bundle pending a prospective model comparison.
+
+The point CSV includes all seasons, weekdays, weekends and high-demand points. Peak-demand points are defined against the respective series' 90th fit-period percentile. The profile replay uses all eligible origins, including those with missing origin demand. Comparisons between profiles use common valid outcomes and report availability separately.
+
+| Minimum unavailable history (days) | V2 seasonal | Calendar median | Multi-year weighted | Trend adjusted |
+|---:|---:|---:|---:|---:|
+| 7 | 958.96 | 877.41 | 881.46 | 873.43 |
+| 30 | 958.96 | 898.15 | 902.64 | 948.79 |
+| 90 | 958.96 | 907.35 | 904.21 | 904.30 |
+| 180 | 958.96 | 907.35 | 904.21 | 921.34 |
+| 365 | 896.29 | 929.61 | 931.28 | 1,028.74 |
+| 730 | 1,208.19 | 1,060.79 | 1,033.29 | 984.40 |
+
+These Total MAEs describe different available cases at each age. The 730-day comparison excludes hours without enough antecedent history. Serving uses calendar median for short gaps, the seasonal median near a year and the weighted profile for other ages. Trend adjustment can help at long ages but worsens the 30- and 365-day comparisons, so it remains an experiment. Weather-conditioned demand estimation was withheld since the zones and weather station could not be verified.
+
+### Intervals
+
+The interval method is selected by mean interval score across the 80%, 90% and 95% levels on the latter half of the inner calibration period. The earlier half seeds the method, and calibration is separate from the outer assessment. Rolling and adaptive methods receive only residuals from completed earlier forecast windows. The seasonal method backs off to pooled calibration if its season has fewer than 40 observations at a lead. Interval score is width plus `2 / alpha` times distance outside the interval.
+
+| Total, nominal 90% | Coverage | Mean width | Interval score |
+|---|---:|---:|---:|
+| V2 recipe and symmetric bands | 89.57% | 1,970.31 | 2,872.88 |
+| V2.1, symmetric | 89.98% | 1,909.98 | 2,782.05 |
+| V2.1, asymmetric | 89.99% | 1,887.24 | 2,753.89 |
+| V2.1, rolling | 90.19% | 1,935.67 | 2,797.33 |
+| V2.1, seasonal | 90.23% | 1,924.38 | 2,787.00 |
+| V2.1, adaptive | 89.64% | 1,868.62 | 2,772.28 |
+| V2.1, inner-selected method | 90.39% | 1,955.93 | 2,766.08 |
+
+For the **shipped V2 point bundle**, a separate replay uses the same origin eligibility for the former and new bands on the original holdout. Total's 90% coverage at leads 1, 6, 12 and 24 changed from 83.52%, 85.31%, 74.72%, 82.63% to 84.07%, 84.18%, 78.65%, 83.16%. Its interval score improved at all four leads while coverage fell at lead 6. Coverage remains below nominal. Alternative methods on that holdout are in the CSV and were not used to tune the serving method.
+
+[Point and segment metrics](../reports/v21_point.csv) · [All 24 leads, levels, counts and widths](../reports/v21_intervals.csv) · [Serving interval comparison](../reports/v21_serving_intervals.csv) · [Estimated profile metrics](../reports/v21_profiles.csv) · [Validation figure](../reports/v21_validation.png)
+
+### Explanations and runtime
+
+Exact grouped Shapley values compare the shipped forecast against training-median inputs. On sampled holdout origins, mean absolute Total effects across leads were 1,337.90 for demand lags and rolling means, 232.85 for calendar and lead, and 56.03 for weather. Group magnitudes describe model dependence, including recursive feedback, and do not establish causation. [Global grouped effects by lead](../reports/v21_explainability.csv)
+
+The nested experiment took 391.49 seconds under Windows and Python 3.14. Across 15 requests per mode, median historical and estimated inference took 214.28 ms and 29.43 ms, respectively. Peak working set was 197 MiB for the standalone benchmark. The point artifact is 1,926,297 bytes, with a 262,274-byte residual bank. These figures exclude the Streamlit server, network and concurrent traffic. [Per-fit timings](../reports/v21_training.csv) · [Serving benchmark](../reports/v21_runtime.json)
+
 ## Protocol
 
 The raw archive was available locally. This experiment retrained hourly models on a rebuilt archive with 34,561 hourly bins. It did not retrain the legacy five-minute artifacts.
