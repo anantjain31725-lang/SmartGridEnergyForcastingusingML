@@ -1,8 +1,10 @@
-# SmartGrid AI 2.1
+# SmartGrid AI 3.0
 
-SmartGrid AI forecasts hourly electricity demand for three zones and an independent total series. The Streamlit dashboard supports historical simulation, current estimates, operator-verified live demand, scenario analysis and forecast error tracking.
+**Intelligent Electricity Demand Forecasting, Reliability Monitoring and Grid Decision Support System**
 
-The supplied archive ends in December 2024. A public Delhi research export matches all 3,000 compared total-demand observations. The exact collection source, timezone, physical units and three zone definitions remain unverified. Forecasts use source units. The dashboard defaults to historical simulation. Live mode requires compatible, verified observations.
+SmartGrid AI forecasts hourly electricity demand for three zones and an independent total series. The Streamlit dashboard supports historical simulation, current estimates, operator-verified live demand, scenario analysis, grid threshold and ramp monitoring, and forecast error tracking.
+
+The supplied archive ends in December 2024. A public Delhi research export matches all 3,000 compared total-demand observations. The exact collection source, timezone, physical units and three zone definitions remain unverified. Forecasts use source units. The dashboard defaults to historical simulation. Live mode requires compatible, verified observations. The public deployment configuration uses temporary storage isolated to each browser session.
 
 ## Run locally
 
@@ -33,6 +35,7 @@ python -m src.validate_v21
 python -m src.grid_interval_bank
 python -m src.grid_explain
 python -m src.report_v21
+python -m src.report_v3
 ```
 
 ## V2.1 nested chronological validation
@@ -70,3 +73,8 @@ MAE across all 24 forecast leads in source units. The legacy comparator was refi
 - [Reliability engineering](docs/RELIABILITY_ENGINEERING.md)
 - [V2 changelog](docs/CHANGELOG_V2.md)
 - [Dashboard walkthrough](DEMO.md)
+- [Browser user manual](docs/USER_MANUAL.md)
+- [Grid decision support](docs/GRID_INTELLIGENCE.md)
+- [Security review](docs/SECURITY.md)
+- [Research paper draft](docs/RESEARCH_PAPER.md)
+- [V3 release report](docs/FINAL_PROJECT_REPORT.md)

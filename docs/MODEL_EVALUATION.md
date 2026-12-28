@@ -1,5 +1,13 @@
 # Model evaluation
 
+## V3 serving reliability and promotion decision
+
+The V3 point model retains the V2 champion weights. The 2.1 lead-specific challenger remains research-only because its comparisons reused the same archival series. Promotion requires an independently sourced prospective test with verified timestamps and units, a pre-registered paired MAE comparison by target and lead, and acceptable peak, subgroup, calibration, resource and operational fallback results. Release `2.0-compat` rolls back interval behavior without changing point weights. The historical interval bank is linked to the exact serialized champion checksum.
+
+On the original holdout, Total's V3 serving nominal 90% intervals covered **81.75%** of 4,308 matched forecasts. Coverage was **73.90%** on 1,636 peak-demand points and **92.49%** on 1,904 middle-demand points. Fit-period demand quantiles define these regimes. Coverage was 72.96% in DJF, 78.57% in MAM, 77.72% in JJA and 87.95% in SON on this holdout. These comparisons are retrospective and reveal undercoverage during peak and low-demand hours. The threshold monitor displays bounds as model uncertainty, with no exceedance probability.
+
+Among the 23 complete Total assessment windows, daily horizon peak magnitude MAE was **831.84 source units** and mean absolute peak-time displacement was **5.13 hours**. The small complete-window count follows from filtering on all 24 observed outcomes. [Season and demand regime metrics](../reports/v3_interval_regimes.csv) · [Peak metrics](../reports/v3_peak_error.csv)
+
 ## V2.1 retrospective nested validation
 
 Three disjoint assessment blocks end on 15 January, 22 June and 12 December 2024. Each fold rebuilds training, inner model-selection and inner calibration periods before its assessment. The original V2 holdout was already examined, so these are chronological retrospective estimates on the same archive. Prospective skill remains unmeasured. See [fold timestamps and decisions](../reports/v21_validation.json).

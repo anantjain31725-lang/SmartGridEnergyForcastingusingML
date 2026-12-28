@@ -2,7 +2,18 @@
 
 Use Python 3.14 to match the tested Windows environment and CI configuration. Install the direct runtime pins with `python -m pip install -r requirements.txt`, then run `python -m streamlit run app.py`. The checked-in archive and model bundle are loaded on demand. The raw five-minute file and a trained-on-start process are unnecessary for serving.
 
-On Streamlit Community Cloud, choose Python 3.14 in Advanced settings, set the entry point to `app.py`, and deploy with `SMARTGRID_READ_ONLY=1` for a public demo. Linux CI exercises the pinned environment and the dashboard; cloud deployment itself was not performed. The research dependencies are isolated in `requirements-research.txt` so the service does not install LightGBM. [Streamlit Community Cloud deployment documentation](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
+## Separate public Streamlit deployment
+
+Use the fork `anantjain31725-lang/SmartGridEnergyForcastingusingML`, branch `smartgrid-v2`, entry point `app.py`, standard free tier, and Python **3.14** in Advanced settings. Choose a separate available subdomain for V3. The intended non-secret setting in Advanced settings is:
+
+```toml
+SMARTGRID_STORAGE_MODE = "session"
+SMARTGRID_MODEL_RELEASE = "3.0"
+```
+
+The platform needs an authorized Streamlit login connected to the fork. The session mode allows visitors to upload historical observations and save/view forecast runs in isolated temporary databases. These files may disappear on session expiry, disconnection, restart or redeployment. Export recordings before leaving. Operator-verified live mode is unavailable in a public session. No API key is required for the archive model. [Streamlit Community Cloud deployment documentation](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
+
+The runtime dependencies exclude LightGBM, which is in the separately installed research requirements. The app loads the compact artifact, residual bank and hourly archive. The raw archive and legacy five-minute artifacts are absent from the runtime container. Community Cloud does not provide an application-controlled durable local SQLite volume through this configuration.
 
 ## Configuration
 
@@ -10,13 +21,30 @@ On Streamlit Community Cloud, choose Python 3.14 in Advanced settings, set the e
 |---|---|
 | `SMARTGRID_DB_PATH` | SQLite path. Defaults to `data/observed/grid_v2.sqlite3` in the checkout. Use a writable persistent local disk or a dedicated mounted volume with SQLite-compatible locking. |
 | `SMARTGRID_READ_ONLY` | Set to `1` for a public deployment to disable observation and forecast writes. |
+| `SMARTGRID_STORAGE_MODE` | `session` isolates temporary uploads per browser, `local` uses the configured persistent path, and `readonly` disables writes. The standalone repository defaults to `local`; the Docker image defaults to `session`. |
+| `SMARTGRID_MODEL_RELEASE` | `3.0` serves the champion with the bound residual bank. `2.0-compat` restores the original symmetric calibration while keeping the same point artifact. Restart after changing. |
 | `SMARTGRID_VERIFIED_SOURCE` | Set only after confirming the observed source has matching grid coverage, units, bounds and interval semantics. Use a non-secret provenance reference. |
 | `SMARTGRID_TIMEZONE` | Verified IANA timezone of the operational grid. Required with a verified source. |
 | `SMARTGRID_LATITUDE`, `SMARTGRID_LONGITUDE` | Verified grid coordinates for Open-Meteo weather. Required with a verified source. |
 | `SMARTGRID_ENABLE_WEATHER_FEATURES` | Optional. Set to `1` for experimental use of current weather covariates where historical selection favored a weather-enabled model. Validate live skill separately. |
 | `SMARTGRID_MAX_DEMAND_AGE_MINUTES` | Greater than 0 and at most 60. Default 60. A smaller limit requires users to refresh while the latest closed hour is still recent. |
 
-Configure environment values through the host or service manager. Keep service credentials outside the checkout. The SQLite path is shared across browser sessions for the same process. Use an access-controlled host for writes and back up the database with a SQLite-compatible backup operation. On an ephemeral hosted instance, saved observations and forecast history can disappear after a restart. Community Cloud persistence and resource limits were not tested. For a public historical demonstration without a persistent volume, deploy `app.py` with read-only storage.
+Configure credentials through the host's secrets store. Persistent `local` mode shares the database across users and requires an access-controlled host. Do not set a purported verified source until the operator has confirmed the matching series, time semantics, geography and units.
+
+### Containers and backups
+
+```bash
+docker build -t smartgrid-ai:3 .
+docker run --rm -p 8501:8501 smartgrid-ai:3
+```
+
+For a protected operator instance mount a SQLite-compatible volume at `/data`, set `SMARTGRID_STORAGE_MODE=local`, and grant the container's UID 10001 write access to the mount. Use one writer deployment on that volume. Use SQLite's backup API or `.backup` for a consistent snapshot while WAL is active. Check the backup with `PRAGMA quick_check`, stop writes before replacing any production database, and preserve the original file during restoration.
+
+The Docker image includes `/_stcore/health` and CI checks its health endpoint and verifies a 24-point forecast inside the container.
+
+### Free alternatives
+
+Hugging Face Docker Spaces can run a Streamlit container and requires a Hugging Face account plus a separate synchronized repository. Free disk is ephemeral. The current Docker image exposes 8501; a Space's Docker README metadata must declare that `app_port`. Render's free services also need account authorization and sleep after inactivity, with ephemeral local storage. Neither option resolves persistence or provides authorized deployment without a hosting account. [Hugging Face Spaces overview](https://huggingface.co/docs/hub/spaces-overview), [Render free service limits](https://render.com/docs/free)
 
 ## Observation input
 

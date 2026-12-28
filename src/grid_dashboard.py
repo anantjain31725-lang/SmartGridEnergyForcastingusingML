@@ -148,6 +148,7 @@ def forecast_page(run, archive: pd.DataFrame, *, overview: bool = False) -> None
             labels = {**LABELS, **WEATHER_LABELS}
             st.dataframe(points[["lead", *TARGETS, *WEATHER]].rename(columns=labels), width="stretch")
         export = points.assign(mode=meta["mode"], origin=meta["origin"], generated_at=meta["generated_at"],
+                               serving_release=meta["serving_release"],
                                model_version=meta["model_version"], nominal_interval_pct=meta["coverage_level"],
                                weather_source=meta["weather_source"], fallback=meta["fallback"])
         csv_export("Export forecast CSV", export, "smartgrid-forecast.csv", index=True)

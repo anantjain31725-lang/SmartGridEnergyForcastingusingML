@@ -1,0 +1,15 @@
+{
+  "archive_and_bundle_load_s": 0.716,
+  "artifact_bytes": 1926297,
+  "interval_bank_bytes": 262577,
+  "historical": {
+    "median_ms": 247.51,
+    "max_ms": 307.27
+  },
+  "estimated": {
+    "median_ms": 50.67,
+    "max_ms": 68.44
+  },
+  "WorkingSet64": 205119488,
+  "PeakWorkingSet64": 206155776
+}

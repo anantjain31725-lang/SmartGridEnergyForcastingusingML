@@ -1,5 +1,17 @@
 # Technical audit
 
+## V3 release review
+
+| Severity | Evidence and impact | Resolution |
+|---|---|---|
+| High | The former serving model check covered serialized weights but did not bind the residual bank to the exact model file. | Verify the point checksum before loading and require the residual bank's checksum identifier to match. Provide rollback to the original symmetric bands. |
+| High | Local SQLite stores were shared across browser sessions, and attaching them to a public app would expose user-entered observations. | Add an explicit temporary per-session mode, a read-only mode and a separate access-controlled persistent mode. Never admit a verified live provider in public session mode. |
+| Medium | Observation uploads accepted parser-normalized headers. | Validate text encoding, headers, row shape, size and count before SQLite. Ignore provenance assertions supplied inside a file. |
+| Medium | The database had no schema version and no source/recording-time index. | Transactionally migrate pre-existing files, create indexes and refuse unexpected newer schemas. |
+| Medium | Peak-time error and interval behavior under demand extremes were not separately reported for the served bundle. | Publish complete-window peak metrics and stratified 80%, 90% and 95% results. Surface observed undercoverage. |
+| Medium | The dashboard had no advisory threshold, ramp or configurable demand condition workspace. | Add Grid Intelligence and demand sensitivity without treating source units as asset ratings. |
+| Medium | Dependency audit reported one Pillow advisory without an installable fixed package at the time. | Restrict uploads to text, use repository-owned report images, and document the residual finding. |
+
 ## V2.1 follow-up to `d9040a7`
 
 | Finding | Resolution |
