@@ -13,7 +13,7 @@ SMARTGRID_MODEL_RELEASE = "3.0"
 
 The platform needs an authorized Streamlit login connected to the fork. The session mode allows visitors to upload historical observations and save/view forecast runs in isolated temporary databases. These files may disappear on session expiry, disconnection, restart or redeployment. Export recordings before leaving. Operator-verified live mode is unavailable in a public session. No API key is required for the archive model. [Streamlit Community Cloud deployment documentation](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
 
-The runtime dependencies exclude LightGBM, which is in the separately installed research requirements. The app loads the compact artifact, residual bank and hourly archive. The raw archive and legacy five-minute artifacts are absent from the runtime container. Community Cloud does not provide an application-controlled durable local SQLite volume through this configuration.
+The runtime dependencies exclude LightGBM, which is in the separately installed research requirements. Linux x86-64 uses the CPU-only XGBoost wheel at the same model serialization version. The app loads the compact artifact, residual bank and hourly archive. The raw archive and legacy five-minute artifacts are absent from the runtime container. Community Cloud does not provide an application-controlled durable local SQLite volume through this configuration. [XGBoost installation documentation](https://xgboost.readthedocs.io/en/stable/install.html)
 
 ## Configuration
 
